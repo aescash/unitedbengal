@@ -180,6 +180,117 @@
     }
   }
 
+  /* ── 3D tilt on photo and figure cards ───────────────── */
+  const tiltTargets = $$(".tl-figure, .torn-figure, .land-map, .collage figure, .photo-strip figure");
+  const canTilt = !reduceMotion &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (canTilt && tiltTargets.length) {
+    const TILT_MAX = 6; // degrees
+
+    tiltTargets.forEach(function (el) {
+      let targetX = 0, targetY = 0, curX = 0, curY = 0, raf = null, held = false;
+
+      function loop() {
+        curX += (targetX - curX) * 0.12;
+        curY += (targetY - curY) * 0.12;
+        el.style.transform =
+          "perspective(1100px) rotateX(" + curX.toFixed(2) + "deg) rotateY(" + curY.toFixed(2) + "deg)";
+
+        if (Math.abs(targetX - curX) > 0.03 || Math.abs(targetY - curY) > 0.03) {
+          raf = window.requestAnimationFrame(loop);
+        } else {
+          raf = null;
+          if (!held) {
+            el.style.transform = "";
+            el.style.willChange = "";
+          }
+        }
+      }
+
+      function kick() { if (!raf) raf = window.requestAnimationFrame(loop); }
+
+      el.addEventListener("pointerenter", function () {
+        held = true;
+        el.style.willChange = "transform";
+      });
+
+      el.addEventListener("pointermove", function (e) {
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        targetX = -py * TILT_MAX * 2;
+        targetY = px * TILT_MAX * 2;
+        kick();
+      });
+
+      el.addEventListener("pointerleave", function () {
+        held = false;
+        targetX = 0;
+        targetY = 0;
+        kick();
+      });
+    });
+  }
+
+  /* ── gentle parallax on chapter figures ──────────────── */
+  const parallaxEls = reduceMotion ? [] : $$(".tl-figure, .torn-figure, .land-map");
+  let parallaxRaf = null;
+
+  function runParallax() {
+    parallaxRaf = null;
+    const vh = window.innerHeight || 800;
+    parallaxEls.forEach(function (el) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -160 || r.top > vh + 160) return;
+      const mid = r.top + r.height / 2;
+      const off = Math.max(-1, Math.min(1, (mid - vh / 2) / vh));
+      el.style.translate = "0 " + (off * -9).toFixed(2) + "px";
+    });
+  }
+
+  function kickParallax() {
+    if (parallaxRaf === null) parallaxRaf = window.requestAnimationFrame(runParallax);
+  }
+
+  if (parallaxEls.length) {
+    window.addEventListener("scroll", kickParallax, { passive: true });
+    window.addEventListener("resize", kickParallax, { passive: true });
+    kickParallax();
+  }
+
+  /* if the visitor turns motion off mid-session, clear it */
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function clearMotion() {
+    tiltTargets.forEach(function (el) { el.style.transform = ""; el.style.willChange = ""; });
+    parallaxEls.forEach(function (el) { el.style.translate = ""; });
+  }
+  if (motionQuery.addEventListener) {
+    motionQuery.addEventListener("change", function (e) { if (e.matches) clearMotion(); });
+  }
+
+  /* ── legacy anchors ───────────────────────────────────
+     The site used to be one page. Old hashes still exist as
+     zero-height anchors in index.html; if one is opened, send
+     the visitor to the chapter that now owns it. */
+  const LEGACY = {
+    timeline: "history.html#the-record",
+    partition: "1947.html#the-free-state",
+    genocide: "1971.html#the-war",
+    "across-the-border": "borders.html",
+    india: "india.html",
+  };
+
+  function followLegacyHash() {
+    const id = (window.location.hash || "").replace("#", "");
+    if (!id || !Object.prototype.hasOwnProperty.call(LEGACY, id)) return;
+    window.location.replace(LEGACY[id]);
+  }
+
+  window.addEventListener("hashchange", followLegacyHash);
+  followLegacyHash();
+
   /* ── footer year ─────────────────────────────────────── */
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
