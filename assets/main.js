@@ -118,6 +118,52 @@
     });
   }
 
+  /* ── header notices panel ────────────────────────────── */
+  const noticesBtn = $("#noticesBtn");
+  const noticesPanel = $("#noticesPanel");
+
+  function closeNotices(returnFocus) {
+    if (!noticesBtn || !noticesPanel) return;
+    noticesPanel.hidden = true;
+    noticesBtn.setAttribute("aria-expanded", "false");
+    if (returnFocus) noticesBtn.focus();
+  }
+
+  function openNotices() {
+    if (!noticesBtn || !noticesPanel) return;
+    noticesPanel.hidden = false;
+    noticesBtn.setAttribute("aria-expanded", "true");
+    document.dispatchEvent(new CustomEvent("ub:notices-opened"));
+  }
+
+  if (noticesBtn && noticesPanel) {
+    noticesBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (noticesPanel.hidden) {
+        openNotices();
+      } else {
+        closeNotices(false);
+        noticesBtn.focus();
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      if (noticesPanel.hidden) return;
+      if (noticesPanel.contains(e.target) || noticesBtn.contains(e.target)) return;
+      closeNotices(false);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || noticesPanel.hidden) return;
+      closeNotices(true);
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 760 || noticesPanel.hidden) return;
+      /* keep the panel open; it is scrollable and full width */
+    });
+  }
+
   /* ── reveal on scroll ────────────────────────────────── */
   const revealables = $$(".reveal");
 

@@ -12,3 +12,4 @@ Thumbs.db
 wrangler.jsonc
 .assetsignore
 .gitignore
+auth-worker/

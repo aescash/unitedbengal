@@ -1,0 +1,8 @@
+{
+  "name": "unitedbengal-auth",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "ALLOWED_DOMAINS": "unitedbengal.aescash.workers.dev,unitedbengal.bvfash.workers.dev"
+  }
+}

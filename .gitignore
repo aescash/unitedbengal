@@ -9,3 +9,6 @@ assets/originals/
 Thumbs.db
 .cloud-attachments/
 .wrangler/
+auth-worker/.dev.vars
+auth-worker/.wrangler/
+auth-worker/node_modules/

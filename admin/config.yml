@@ -2,7 +2,7 @@ backend:
   name: github
   repo: aescash/unitedbengal
   branch: main
-  base_url: api.netlify.com
+  base_url: https://unitedbengal-auth.aescash.workers.dev
   auth_endpoint: auth
 
 media_folder: "assets/notices"

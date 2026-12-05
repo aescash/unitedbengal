@@ -70,7 +70,9 @@
         if (notice.pdf) {
           const link = document.createElement("a");
           link.href = notice.pdf;
-          link.setAttribute("download", "");
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.type = "application/pdf";
           link.textContent = "Download PDF";
           download.appendChild(link);
         }

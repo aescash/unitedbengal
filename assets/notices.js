@@ -1,71 +1,44 @@
 (function () {
   "use strict";
 
-  const DISMISS_PREFIX = "ub-notice-dismissed:";
+  const list = document.getElementById("noticesPanelList");
+  if (!list) return;
 
-  function readDismissed(id) {
-    try { return window.localStorage.getItem(DISMISS_PREFIX + id) === "1"; }
-    catch (e) { return false; }
+  const SEEN_KEY = "ub-notices-seen";
+  const dot = document.getElementById("noticesDot");
+
+  function markSeen() {
+    if (dot) dot.setAttribute("data-unread", "false");
+    try { window.localStorage.setItem(SEEN_KEY, "1"); }
+    catch (e) { /* storage may be unavailable; the dot still clears */ }
   }
 
-  function writeDismissed(id) {
-    try { window.localStorage.setItem(DISMISS_PREFIX + id, "1"); }
-    catch (e) { /* storage may be unavailable; the banner still closes */ }
-  }
-
-  function newest(list) {
-    return list.slice().sort(function (a, b) {
-      return String(b.date || "").localeCompare(String(a.date || ""));
-    })[0];
-  }
-
-  function render(notice) {
-    const banner = document.createElement("div");
-    banner.className = "notice-banner";
-    banner.id = "ubNoticeBanner";
-    banner.setAttribute("role", "region");
-    banner.setAttribute("aria-label", "Site notice");
-
-    const inner = document.createElement("div");
-    inner.className = "wrap notice-banner-inner";
-
-    const kicker = document.createElement("span");
-    kicker.className = "notice-kicker";
-    kicker.textContent = "Notice";
-
-    const copy = document.createElement("p");
-    copy.className = "notice-copy";
-
-    const title = document.createElement("strong");
-    title.textContent = notice.title || "Site notice";
-    copy.appendChild(title);
-
-    if (notice.summary) {
-      copy.appendChild(document.createTextNode(" " + notice.summary));
+  try {
+    if (window.localStorage.getItem(SEEN_KEY) === "1" && dot) {
+      dot.setAttribute("data-unread", "false");
     }
+  } catch (e) { /* ignore */ }
 
-    const link = document.createElement("a");
-    link.href = "notices.html";
-    link.textContent = "Read notice";
-    copy.appendChild(document.createTextNode(" "));
-    copy.appendChild(link);
+  document.addEventListener("ub:notices-opened", markSeen);
 
-    const dismiss = document.createElement("button");
-    dismiss.type = "button";
-    dismiss.className = "notice-dismiss";
-    dismiss.setAttribute("aria-label", "Dismiss notice");
-    dismiss.textContent = "Dismiss";
-    dismiss.addEventListener("click", function () {
-      writeDismissed(String(notice.id || notice.title || "notice"));
-      banner.classList.add("is-closing");
-      window.setTimeout(function () { banner.remove(); }, 400);
+  function formatDate(value) {
+    if (!value) return "";
+    const date = new Date(value + "T12:00:00Z");
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC"
     });
+  }
 
-    inner.appendChild(kicker);
-    inner.appendChild(copy);
-    inner.appendChild(dismiss);
-    banner.appendChild(inner);
-    document.body.appendChild(banner);
+  function empty(message) {
+    list.textContent = "";
+    const p = document.createElement("p");
+    p.className = "notice-empty";
+    p.textContent = message;
+    list.appendChild(p);
   }
 
   fetch("notices.json", { cache: "no-store" })
@@ -74,16 +47,65 @@
       return res.json();
     })
     .then(function (data) {
-      const list = Array.isArray(data.notices) ? data.notices : [];
-      const notice = newest(list);
-      if (!notice) return;
+      const notices = Array.isArray(data.notices) ? data.notices.slice() : [];
+      notices.sort(function (a, b) {
+        return String(b.date || "").localeCompare(String(a.date || ""));
+      });
 
-      const id = String(notice.id || notice.title || "notice");
-      if (readDismissed(id)) return;
-      if (document.getElementById("ubNoticeBanner")) return;
-      render(notice);
+      if (!notices.length) {
+        empty("No notices have been published yet.");
+        return;
+      }
+
+      list.textContent = "";
+
+      notices.forEach(function (notice) {
+        const item = document.createElement("article");
+        item.className = "notice-item";
+
+        const date = document.createElement("time");
+        date.className = "notice-date";
+        date.dateTime = notice.date || "";
+        date.textContent = formatDate(notice.date);
+
+        const body = document.createElement("div");
+        body.className = "notice-body";
+
+        const title = document.createElement("h3");
+        title.textContent = notice.title || "Notice";
+        body.appendChild(title);
+
+        if (notice.summary) {
+          const summary = document.createElement("p");
+          summary.textContent = notice.summary;
+          body.appendChild(summary);
+        }
+
+        const download = document.createElement("div");
+        download.className = "notice-download";
+
+        if (notice.pdf) {
+          const link = document.createElement("a");
+          link.href = notice.pdf;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.type = "application/pdf";
+          link.textContent = "Download PDF";
+          download.appendChild(link);
+        }
+
+        const size = document.createElement("span");
+        size.className = "notice-size";
+        size.textContent = "PDF" + (notice.size && notice.size !== "PDF" ? " · " + notice.size : "");
+        download.appendChild(size);
+
+        item.appendChild(date);
+        item.appendChild(body);
+        item.appendChild(download);
+        list.appendChild(item);
+      });
     })
     .catch(function () {
-      /* No banner is better than a broken page if the JSON is unavailable. */
+      empty("Could not load notices right now. Please try again later.");
     });
 })();
