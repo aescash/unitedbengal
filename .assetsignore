@@ -1,0 +1,14 @@
+.git/
+.freebuff/
+.cloud-attachments/
+node_modules/
+dev-server.js
+deploy/
+*.zip
+assets/originals/
+.env
+.DS_Store
+Thumbs.db
+wrangler.jsonc
+.assetsignore
+.gitignore

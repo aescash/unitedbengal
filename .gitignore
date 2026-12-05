@@ -1,0 +1,11 @@
+node_modules/
+.freebuff
+dev-server.js
+deploy/
+*.zip
+assets/originals/
+.env
+.DS_Store
+Thumbs.db
+.cloud-attachments/
+.wrangler/
