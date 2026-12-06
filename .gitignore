@@ -5,6 +5,8 @@ deploy/
 *.zip
 assets/originals/
 .env
+.env.*
+.dev.vars
 .DS_Store
 Thumbs.db
 .cloud-attachments/
@@ -12,3 +14,5 @@ Thumbs.db
 auth-worker/.dev.vars
 auth-worker/.wrangler/
 auth-worker/node_modules/
+
+sveltia-cms-auth/
