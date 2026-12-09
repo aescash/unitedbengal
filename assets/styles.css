@@ -1092,3 +1092,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--ink);
   border-bottom-color: var(--gold);
 }
+.stats-band p a {
+  color: var(--gold-soft);
+  border-bottom: 1px solid rgba(216, 178, 106, .35);
+}
+.stats-band p a:hover { color: var(--cream); border-bottom-color: var(--cream); }
