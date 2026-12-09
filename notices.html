@@ -11,13 +11,20 @@
 <meta property="og:title" content="Notices" />
 <meta property="og:description" content="Public notices from United Bengal, each with a downloadable PDF and its file size." />
 <meta property="og:url" content="https://unitedbengal.aescash.workers.dev/notices" />
-<meta property="og:image" content="https://unitedbengal.aescash.workers.dev/assets/bengal-regime-map.webp" />
-<meta property="og:image:alt" content="The Great Bengal Regime vision map" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://unitedbengal.aescash.workers.dev/assets/share.svg" />
+<meta property="og:image:type" content="image/svg+xml" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="United Bengal — one delta, one language, one future" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://unitedbengal.aescash.workers.dev/assets/share.svg" />
+<meta name="twitter:image:alt" content="United Bengal — one delta, one language, one future" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
 <link rel="icon" type="image/webp" href="assets/flag-united-bengal.webp" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/mark.svg" />
 <link rel="stylesheet" href="assets/styles.css" />
 <link rel="stylesheet" href="assets/notices.css" />
 <script>document.documentElement.classList.add('js');</script>
@@ -32,7 +39,13 @@
 <header class="site-header" id="header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="United Bengal — home">
-      <img class="brand-flag" src="assets/flag-united-bengal.webp" alt="Flag of United Bengal" width="47" height="28" />
+      <svg class="brand-flag" viewBox="0 0 64 64" role="img" aria-label="United Bengal mark" width="33" height="33">
+        <rect width="64" height="64" rx="14" fill="#14513b" />
+        <circle cx="32" cy="26" r="12" fill="none" stroke="#d8b26a" stroke-width="3.4" />
+        <path d="M32 14.6v11" fill="none" stroke="#d8b26a" stroke-width="3.4" stroke-linecap="round" />
+        <path d="M19.5 52c4.4-7.2 7.8-10.8 12.5-12.6M44.5 52c-4.4-7.2-7.8-10.8-12.5-12.6" fill="none" stroke="#f4ede0" stroke-width="3.4" stroke-linecap="round" />
+        <circle cx="32" cy="36.5" r="2.9" fill="#d8b26a" />
+      </svg>
       <span class="brand-type">
         <strong>United Bengal</strong>
         <em lang="bn">সংযুক্ত বাংলা</em>
@@ -41,11 +54,11 @@
 
     <nav class="nav" id="nav" aria-label="Sections">
       <a href="index.html">Home</a>
-      <a href="history.html">History</a>
-      <a href="1947.html">1947</a>
-      <a href="1971.html">1971</a>
-      <a href="borders.html">Across the border</a>
-      <a href="india.html">India</a>
+      <a href="history.html">Bengal before 1947</a>
+      <a href="1947.html">The partition of 1947</a>
+      <a href="1971.html">The war of 1971</a>
+      <a href="borders.html">Life across the border</a>
+      <a href="india.html">Bengal and India</a>
       <a href="sources.html">Sources</a>
       <a href="index.html#join">Join</a>
       <button class="notices-btn" id="noticesBtn" type="button" aria-label="Notices" aria-controls="noticesPanel" aria-expanded="false">
@@ -80,7 +93,8 @@
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow"><span class="dot"></span> Notices</p>
-      <h1>Notices,<br /><em>in one place.</em></h1>
+      <h1><span class="h1-name">Notices</span></h1>
+      <p class="page-sub">In one place.</p>
       <p class="lede">
         Public notices from United Bengal. Each entry links to a downloadable PDF and shows
         the file size, so nothing depends on a hidden attachment or an unreadable preview.
@@ -121,11 +135,11 @@
       <a href="index.html#the-claim">The idea</a>
       <a href="index.html#who-wanted-it">Who wanted it</a>
       <a href="index.html#the-delta">The land</a>
-      <a href="history.html">History</a>
-      <a href="1947.html">1947</a>
-      <a href="1971.html">1971</a>
-      <a href="borders.html">Across the border</a>
-      <a href="india.html">India</a>
+      <a href="history.html">Bengal before 1947</a>
+      <a href="1947.html">The partition of 1947</a>
+      <a href="1971.html">The war of 1971</a>
+      <a href="borders.html">Life across the border</a>
+      <a href="india.html">Bengal and India</a>
       <a href="sources.html">Sources</a>
       <a href="notices.html" aria-current="page">Notices</a>
       <a href="index.html#the-movement">The movement</a>
@@ -152,8 +166,8 @@
       <p class="contact-note">Dedicated press and chapter addresses will be added later.</p>
 
       <div class="social-links">
-        <a href="https://x.com/TheUnitedBengal" target="_blank" rel="noopener" aria-label="United Bengal on X">X</a>
-        <a href="https://www.instagram.com/unitedbengal/" target="_blank" rel="noopener" aria-label="United Bengal on Instagram">Instagram</a>
+        <a href="https://x.com/TheUnitedBengal" target="_blank" rel="noopener noreferrer" aria-label="United Bengal on X"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3l7.3-8.3L3 2h6.4l4.4 5.8L18.9 2zm-1.1 18h1.7L8.1 3.8H6.3L17.8 20z" fill="currentColor"/></svg><span class="sr-only">United Bengal on X</span></a>
+        <a href="https://www.instagram.com/unitedbengal/" target="_blank" rel="noopener noreferrer" aria-label="United Bengal on Instagram"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor"/></svg><span class="sr-only">United Bengal on Instagram</span></a>
       </div>
     </div>
   </div>
