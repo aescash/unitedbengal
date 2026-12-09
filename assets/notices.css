@@ -35,7 +35,11 @@
   .header-inner { flex-wrap: wrap; row-gap: .45rem; }
   .nav {
     width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: .9rem;
-    padding-bottom: .25rem; scrollbar-width: thin;
+    padding-bottom: .25rem;
   }
   .nav a { flex: 0 0 auto; white-space: nowrap; }
+
+  /* the nav scrolls sideways here: hide the thick scrollbar it leaves behind */
+  .nav { scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
 }

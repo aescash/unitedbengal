@@ -1043,7 +1043,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 @media (max-width: 760px) {
-  [id] { scroll-margin-top: 7rem; }
+  [id] { scroll-margin-top: 7.8rem; }
 }
 
 /* sources page: jump index for the six citation groups */
@@ -1073,12 +1073,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* long source urls and filenames must wrap on a phone */
 .src-url, .incidents .inc-count, .chapter-sources li, .record-src, .stat-strip-src { overflow-wrap: anywhere; }
 .src-url { color: rgba(244, 237, 224, .48); }
-
-/* phone: the nav scrolls sideways, so hide the thick scrollbar */
-@media (max-width: 760px) {
-  .nav { scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
-}
 
 /* small-text contrast: alpha values that sat near 4:1 */
 .start-here-label { color: rgba(7, 18, 14, .56); }
