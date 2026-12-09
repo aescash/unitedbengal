@@ -107,13 +107,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .brand-mark svg { width: 100%; height: 100%; }
 .brand-flag { height: 28px; width: auto; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(7, 18, 14, .12); }
 .brand-type { display: flex; flex-direction: column; line-height: 1.05; }
-.brand-type strong { font-family: var(--display); font-size: 1.06rem; font-weight: 600; letter-spacing: -.01em; }
+.brand-type strong { font-family: var(--display); font-size: 1.06rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
 .brand-type em { font-family: "Noto Serif Bengali", serif; font-size: .72rem; font-style: normal; color: rgba(7, 18, 14, .55); }
 
-.nav { display: flex; gap: 1.5rem; }
+.nav { display: flex; gap: 1.1rem; }
 .nav a {
-  font-size: .82rem; font-weight: 500; letter-spacing: .02em; color: rgba(7, 18, 14, .72);
-  position: relative; padding: .2rem 0; transition: color .25s;
+  font-size: .8rem; font-weight: 500; letter-spacing: .01em; color: rgba(7, 18, 14, .72);
+  position: relative; padding: .2rem 0; transition: color .25s; white-space: nowrap;
 }
 .nav a::after {
   content: ""; position: absolute; left: 0; bottom: -2px; height: 1px; width: 0; background: var(--green);
@@ -1097,3 +1097,80 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-bottom: 1px solid rgba(216, 178, 106, .35);
 }
 .stats-band p a:hover { color: var(--cream); border-bottom-color: var(--cream); }
+
+/* ═══════════════════════════════════════════════════════════
+   SECTION NAMES, MARK AND SOCIAL ICONS
+   ═══════════════════════════════════════════════════════════ */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* the mark: header copy of assets/mark.svg */
+.brand-flag {
+  width: 33px; height: 33px; flex: none; border-radius: 7px;
+  box-shadow: 0 0 0 1px rgba(7, 18, 14, .1);
+}
+
+/* the year, as a small label above the section name */
+.h1-year {
+  display: block; font-family: var(--mono); font-size: .68rem; font-weight: 500;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: .9rem;
+}
+.section-genocide .h1-year, .section-dark .h1-year { color: var(--gold-soft); }
+h1 .h1-name { font-weight: 800; letter-spacing: -.02em; }
+.page-sub {
+  font-family: var(--display); font-style: italic; font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  line-height: 1.35; color: var(--green); margin: 1rem 0 0; max-width: 30ch;
+}
+.section-dark .page-sub, .section-genocide .page-sub { color: var(--gold); }
+
+/* the reading order line on the home page */
+.start-here-path {
+  flex: 1 1 100%; margin: .15rem 0 0; font-size: .8rem; line-height: 1.6;
+  color: rgba(7, 18, 14, .6);
+}
+.start-here-path a { color: var(--green); border-bottom: 1px solid rgba(20, 81, 59, .3); }
+.start-here-path a:hover { color: var(--ink); border-bottom-color: var(--gold); }
+
+/* social icons: icon only, 44px tap target */
+.social-links { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
+.social-links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(216, 178, 106, .4); color: var(--gold);
+  transition: color .25s, border-color .25s, background .25s, transform .25s;
+}
+.social-links a:hover, .social-links a:focus-visible {
+  color: var(--ink); background: var(--gold); border-color: var(--gold); transform: translateY(-2px);
+}
+.social-links a svg { width: 19px; height: 19px; display: block; }
+.section-join .social-links a { border-color: rgba(216, 178, 106, .45); color: var(--gold-soft); }
+.section-join .social-links a:hover, .section-join .social-links a:focus-visible { color: var(--ink); }
+.join-socials { margin-top: -1.4rem; margin-bottom: 2.4rem; justify-content: center; }
+.footer-col .social-links a { padding: 0; }
+
+/* the long section names need the whole header bar: the declaration button
+   below is still on the page, and the nav keeps its Join link */
+.header-cta { display: none; }
+
+/* long section names: the header links open as a panel below this width */
+@media (max-width: 1300px) {
+  .site-header .nav {
+    position: fixed; inset: 0 0 auto; top: 0; padding: 5.5rem 1.5rem 2rem;
+    flex-direction: column; flex-wrap: nowrap; gap: 0; width: auto; overflow: visible;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+    transform: translateY(-100%); transition: transform .45s var(--ease); z-index: -1;
+    box-shadow: 0 30px 60px -40px rgba(7, 18, 14, .6);
+  }
+  .site-header .nav.is-open { transform: translateY(0); }
+  .site-header .nav a {
+    flex: none; white-space: nowrap; padding: .9rem 0;
+    border-bottom: 1px solid var(--line); font-size: 1rem; letter-spacing: 0;
+  }
+  .nav-toggle { display: block; }
+  .site-header { padding: .85rem 0; }
+  .site-header.is-scrolled { padding: .6rem 0; }
+}
