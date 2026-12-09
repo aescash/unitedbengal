@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="ttl">
+  <title id="ttl">United Bengal — one delta, one language, one future</title>
+  <rect width="1200" height="630" fill="#0f3f2e" />
+  <circle cx="1040" cy="-40" r="360" fill="#14513b" />
+  <circle cx="140" cy="700" r="300" fill="#123e2e" />
+  <g transform="translate(96 96)">
+    <rect width="104" height="104" rx="24" fill="#f4ede0" />
+    <circle cx="52" cy="42" r="19.5" fill="none" stroke="#14513b" stroke-width="5.5" />
+    <path d="M52 23.7v17.5" fill="none" stroke="#14513b" stroke-width="5.5" stroke-linecap="round" />
+    <path d="M31.7 84c7.1-11.7 12.6-17.5 20.3-20.4M72.3 84c-7.1-11.7-12.6-17.5-20.3-20.4" fill="none" stroke="#14513b" stroke-width="5.5" stroke-linecap="round" />
+    <circle cx="52" cy="59" r="4.7" fill="#14513b" />
+  </g>
+  <text x="96" y="330" fill="#f4ede0" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" letter-spacing="-2">United Bengal</text>
+  <text x="96" y="392" fill="#d8b26a" font-family="'Noto Serif Bengali', Georgia, serif" font-size="40">সংযুক্ত বাংলা</text>
+  <rect x="96" y="436" width="120" height="4" fill="#d8b26a" />
+  <text x="96" y="500" fill="#f4ede0" font-family="Georgia, 'Times New Roman', serif" font-size="38" opacity="0.9">One delta. One language. One future.</text>
+  <text x="96" y="556" fill="#f4ede0" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" opacity="0.55">A CIVIC MOVEMENT FOR AN UNDIVIDED BENGAL</text>
+</svg>
