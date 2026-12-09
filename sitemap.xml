@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://unitedbengal.aescash.workers.dev/</loc><priority>1.0</priority></url>
-  <url><loc>https://unitedbengal.aescash.workers.dev/history.html</loc><priority>0.9</priority></url>
-  <url><loc>https://unitedbengal.aescash.workers.dev/1947.html</loc><priority>0.9</priority></url>
-  <url><loc>https://unitedbengal.aescash.workers.dev/1971.html</loc><priority>0.9</priority></url>
-  <url><loc>https://unitedbengal.aescash.workers.dev/borders.html</loc><priority>0.8</priority></url>
-  <url><loc>https://unitedbengal.aescash.workers.dev/india.html</loc><priority>0.8</priority></url>
-  <url><loc>https://unitedbengal.aescash.workers.dev/sources.html</loc><priority>0.7</priority></url>
-  <url><loc>https://unitedbengal.aescash.workers.dev/notices.html</loc><priority>0.5</priority></url>
+  <url><loc>https://unitedbengal.aescash.workers.dev/history</loc><priority>0.9</priority></url>
+  <url><loc>https://unitedbengal.aescash.workers.dev/1947</loc><priority>0.9</priority></url>
+  <url><loc>https://unitedbengal.aescash.workers.dev/1971</loc><priority>0.9</priority></url>
+  <url><loc>https://unitedbengal.aescash.workers.dev/borders</loc><priority>0.8</priority></url>
+  <url><loc>https://unitedbengal.aescash.workers.dev/india</loc><priority>0.8</priority></url>
+  <url><loc>https://unitedbengal.aescash.workers.dev/sources</loc><priority>0.7</priority></url>
+  <url><loc>https://unitedbengal.aescash.workers.dev/notices</loc><priority>0.5</priority></url>
 </urlset>
