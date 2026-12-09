@@ -1082,3 +1082,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .contact-note { color: rgba(244, 237, 224, .48); }
 .footer-bottom p { color: rgba(244, 237, 224, .52); }
 .footer-col .credit { color: rgba(244, 237, 224, .5); }
+
+/* citations inside body copy on the light sections */
+.pillar p a, .land-note a {
+  color: var(--green);
+  border-bottom: 1px solid rgba(20, 81, 59, .28);
+}
+.pillar p a:hover, .land-note a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
