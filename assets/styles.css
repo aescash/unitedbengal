@@ -643,7 +643,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    depth strips, and a motion pass. Nothing above is changed.
    ═══════════════════════════════════════════════════════════ */
 
-section[id] { scroll-margin-top: 4.6rem; }
+[id] { scroll-margin-top: 5.8rem; }
 
 /* ── start here index ───────────────────────────────────── */
 .start-here { background: var(--paper); border-bottom: 1px solid var(--line); padding: 1.15rem 0 1.25rem; }
@@ -966,3 +966,125 @@ section[id] { scroll-margin-top: 4.6rem; }
   .notices-btn { width: 1.8rem; height: 1.8rem; }
   .notices-panel { max-height: 68vh; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   READER PASS — one h1 per page, keyboard access, chapter
+   nav, a jump index for the sources page.
+   ═══════════════════════════════════════════════════════════ */
+
+/* page titles are h1 now; the look stays the same */
+.section-head h1 {
+  font-size: clamp(2.1rem, 5.2vw, 4.1rem); line-height: 1.02;
+  margin-bottom: 1.4rem; letter-spacing: -.02em;
+}
+.section-head h1 em { color: var(--green); font-weight: 400; }
+.section-dark .section-head h1,
+.section-genocide .section-head h1,
+.section-border .section-head h1,
+.section-india .section-head h1 { color: var(--cream); }
+.section-dark .section-head h1 em,
+.section-genocide .section-head h1 em,
+.section-border .section-head h1 em,
+.section-india .section-head h1 em { color: var(--gold); }
+
+/* the italic half of these two headings was dark green on a dark ground */
+.section-border .section-head h2 em,
+.section-india .section-head h2 em { color: var(--gold); }
+
+/* skip link: first thing in the tab order, hidden until focused */
+.skip-link {
+  position: fixed; top: .7rem; left: .7rem; z-index: 200;
+  padding: .7rem 1.1rem; border-radius: 3px;
+  background: var(--ink); color: var(--cream);
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
+  transform: translateY(-160%); transition: transform .2s var(--ease);
+}
+.skip-link:focus, .skip-link:focus-visible, .skip-link:hover { transform: none; outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* visible focus for keyboard readers (there was none) */
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.section-dark :focus-visible,
+.section-genocide :focus-visible,
+.section-border :focus-visible,
+.section-india :focus-visible,
+.section-join :focus-visible,
+.chapter-nav :focus-visible,
+.site-footer :focus-visible { outline-color: var(--gold-soft); }
+
+/* chapter-to-chapter navigation at the end of a chapter page */
+.chapter-nav {
+  background: var(--ink); color: var(--cream);
+  padding: clamp(2rem, 4vw, 2.8rem) 0; border-top: 1px solid rgba(244, 237, 224, .12);
+}
+.chapter-nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.chapter-nav a {
+  display: flex; flex-direction: column; gap: .35rem; height: 100%;
+  padding: 1rem 1.2rem; border: 1px solid rgba(244, 237, 224, .18); border-radius: 4px;
+  transition: background .25s, border-color .25s;
+}
+.chapter-nav a:hover { background: rgba(244, 237, 224, .06); border-color: rgba(216, 178, 106, .55); }
+.chapter-nav span {
+  font-family: var(--mono); font-size: .54rem; letter-spacing: .18em;
+  text-transform: uppercase; color: rgba(244, 237, 224, .52);
+}
+.chapter-nav strong {
+  font-family: var(--display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.25; color: var(--gold-soft);
+}
+.chapter-nav a:hover strong { color: var(--cream); }
+.chapter-nav-next { text-align: right; }
+.chapter-nav-next strong { align-self: flex-end; }
+.chapter-nav-single { grid-column: 1 / -1; }
+
+@media (max-width: 560px) {
+  .chapter-nav-grid { grid-template-columns: 1fr; }
+  .chapter-nav-next { text-align: left; }
+  .chapter-nav-next strong { align-self: flex-start; }
+}
+
+@media (max-width: 760px) {
+  [id] { scroll-margin-top: 7rem; }
+}
+
+/* sources page: jump index for the six citation groups */
+.src-index {
+  margin: 0 0 clamp(2rem, 4vw, 2.8rem); padding: 1.2rem 1.4rem 1.3rem;
+  border: 1px solid rgba(244, 237, 224, .16); border-left: 2px solid var(--gold);
+  border-radius: 3px; background: rgba(244, 237, 224, .04);
+}
+.src-index h4 {
+  font-family: var(--mono); font-size: .58rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); margin: 0 0 .9rem; font-weight: 500;
+}
+.src-index ul { display: flex; flex-wrap: wrap; gap: .45rem .5rem; }
+.src-index a {
+  display: inline-flex; align-items: baseline; gap: .5rem;
+  padding: .38rem .75rem; border-radius: 999px;
+  border: 1px solid rgba(216, 178, 106, .45); background: rgba(216, 178, 106, .07);
+  font-size: .74rem; color: rgba(244, 237, 224, .82);
+  transition: background .25s, border-color .25s, color .25s;
+}
+.src-index a:hover { background: rgba(216, 178, 106, .2); border-color: var(--gold); color: var(--ink); }
+.src-index a span {
+  font-family: var(--mono); font-size: .56rem; letter-spacing: .1em; color: var(--gold-soft);
+}
+.src-index a:hover span { color: var(--ink); }
+
+/* long source urls and filenames must wrap on a phone */
+.src-url, .incidents .inc-count, .chapter-sources li, .record-src, .stat-strip-src { overflow-wrap: anywhere; }
+.src-url { color: rgba(244, 237, 224, .48); }
+
+/* phone: the nav scrolls sideways, so hide the thick scrollbar */
+@media (max-width: 760px) {
+  .nav { scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+}
+
+/* small-text contrast: alpha values that sat near 4:1 */
+.start-here-label { color: rgba(7, 18, 14, .56); }
+.cut-kicker { color: rgba(7, 18, 14, .56); }
+.map-hint { color: rgba(7, 18, 14, .52); }
+.stat-strip-src { color: rgba(244, 237, 224, .5); }
+.contact-note { color: rgba(244, 237, 224, .48); }
+.footer-bottom p { color: rgba(244, 237, 224, .52); }
+.footer-col .credit { color: rgba(244, 237, 224, .5); }
