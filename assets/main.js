@@ -168,11 +168,14 @@
   }
 
   /* ── reveal on scroll ────────────────────────────────── */
-  const revealables = $$(".reveal");
+  const revealables = $$(".reveal, .cut, .pillar, .stat-strip, .section-head");
 
   if (!("IntersectionObserver" in window) || reduceMotion) {
     revealables.forEach(function (el) { el.classList.add("is-visible"); });
   } else {
+    /* the start state only applies when the observer is ready: without JS
+       every block stays visible. */
+    document.documentElement.classList.add("js-reveal");
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
