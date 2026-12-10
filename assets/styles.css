@@ -39,7 +39,9 @@ body {
   overflow-x: hidden;
 }
 
-img { max-width: 100%; display: block; }
+/* height:auto matters: without it the width/height attributes on each <img>
+   act as a CSS height and stretch the picture inside a fluid box */
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; margin: 0; letter-spacing: -.02em; }
 p { margin: 0 0 1.1em; }
@@ -301,7 +303,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .tl-link a { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--green); border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
 .tl-link a:hover { color: var(--ink); }
 .tl-figure { margin: 1.4rem 0 .4rem; max-width: 620px; }
-.tl-figure img { width: 100%; border-radius: 3px; border: 1px solid rgba(7, 18, 14, .12); filter: grayscale(1) contrast(1.04); transition: filter .6s var(--ease), transform .6s var(--ease); }
+.tl-figure img { width: 100%; height: auto; border-radius: 3px; border: 1px solid rgba(7, 18, 14, .12); filter: grayscale(1) contrast(1.04); transition: filter .6s var(--ease), transform .6s var(--ease); }
 .tl-figure:hover img { filter: grayscale(0) contrast(1.02); transform: scale(1.01); }
 .tl-figure figcaption { color: rgba(7, 18, 14, .48); }
 
@@ -316,7 +318,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .torn-figure { margin: 0 0 1.5rem; }
 .torn-figure img {
-  width: 100%; border-radius: 3px; border: 1px solid rgba(244, 237, 224, .14);
+  width: 100%; height: auto; border-radius: 3px; border: 1px solid rgba(244, 237, 224, .14);
   filter: saturate(.85); transition: filter .6s, transform .6s var(--ease);
 }
 .torn-figure:hover img { filter: saturate(1); transform: scale(1.012); }
@@ -347,10 +349,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .collage { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto; gap: 1.2rem; margin-bottom: 3.5rem; }
 .collage figure { margin: 0; }
-.collage img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; border: 1px solid rgba(244, 237, 224, .12); filter: grayscale(1); transition: filter .7s var(--ease); }
+.collage img { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 3px; border: 1px solid rgba(244, 237, 224, .12); filter: grayscale(1); transition: filter .7s var(--ease); }
 .collage figure:hover img { filter: grayscale(0); }
 .collage-a { grid-row: span 2; }
-.collage-a img { aspect-ratio: 4 / 5; }
+.collage-a img { aspect-ratio: 4 / 5; object-position: 30% 45%; }
 .collage-b img { aspect-ratio: 16 / 10; }
 .collage-c img { aspect-ratio: 16 / 10; }
 
@@ -392,16 +394,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .inc-place small a:hover { color: var(--gold-soft); }
 .inc-count { font-family: var(--mono); font-size: .68rem; letter-spacing: .04em; color: rgba(244, 237, 224, .58); text-align: right; }
 
-.photo-strip { display: grid; grid-template-columns: 1.25fr .75fr; gap: 1.3rem; margin-top: 2.4rem; }
+.photo-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; margin-top: 2.4rem; }
 .photo-strip figure { margin: 0; display: flex; flex-direction: column; }
+/* two fixed boxes of equal height: cover fills each box without stretching */
 .photo-strip img {
-  width: 100%; flex: 1; object-fit: cover; border-radius: 3px;
+  width: 100%; height: 100%; aspect-ratio: 16 / 10;
+  flex: 1; object-fit: cover; object-position: center;
+  border-radius: 3px;
   border: 1px solid rgba(244, 237, 224, .14); filter: grayscale(1) contrast(1.04);
   transition: filter .7s var(--ease);
 }
+/* cover crops: keep the face or the text inside the box */
+img[src$="suhrawardy-1940s.webp"] { object-position: 50% 15%; }
+img[src$="bsf-border-sylhet.webp"] { object-position: 50% 42%; }
+img[src$="shadhin-bangla-betar-1971.webp"] { object-position: 50% 10%; }
 .photo-strip figure:hover img { filter: grayscale(0); }
-.photo-strip figure:first-child img { aspect-ratio: 16 / 10; }
-.photo-strip figure:last-child img { aspect-ratio: 4 / 3; }
 .photo-strip figcaption { margin-top: .8rem; font-size: .78rem; line-height: 1.6; color: rgba(244, 237, 224, .58); }
 
 .quiet { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(244, 237, 224, .16); margin-top: 2rem; }
@@ -585,7 +592,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .stats-band > div:nth-child(2) { border-right: 0; }
   .stats-band > div:nth-child(-n+2) { border-bottom: 1px solid rgba(244, 237, 224, .12); }
   .photo-strip { grid-template-columns: 1fr; }
-  .photo-strip figure:last-child img { aspect-ratio: 16 / 10; }
   .quiet { grid-template-columns: 1fr; }
   .quiet article { border-right: 0; border-bottom: 1px solid rgba(244, 237, 224, .1); padding: 1.3rem 0; }
   .quiet article:not(:first-child) { padding-left: 0; }
