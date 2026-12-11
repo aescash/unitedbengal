@@ -1293,3 +1293,78 @@ h1 .h1-name { font-weight: 800; letter-spacing: -.02em; }
   .src-tools-row { flex-wrap: wrap; }
   .src-clear { width: 100%; }
 }
+
+/* ══════════ THE FUTURE PAGE ══════════ */
+
+.horizon-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 2.1rem; }
+.horizon-chips span {
+  font-family: var(--mono); font-size: .58rem; letter-spacing: .16em; text-transform: uppercase;
+  padding: .55rem .95rem; border: 1px solid rgba(244, 237, 224, .22); border-radius: 999px;
+  color: rgba(244, 237, 224, .74); white-space: nowrap;
+}
+
+.read-first { margin-top: clamp(2.6rem, 5vw, 3.8rem); padding-top: 1.8rem; border-top: 1px solid rgba(244, 237, 224, .16); max-width: 82ch; }
+.read-first-title { font-family: var(--mono); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin: 0 0 1.1rem; }
+.read-first ul { display: grid; gap: .9rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.read-first li { position: relative; padding-left: 1.1rem; font-size: .92rem; line-height: 1.7; color: rgba(244, 237, 224, .72); }
+.read-first li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.read-first li strong { color: var(--cream); font-weight: 600; }
+.read-first-note { font-size: .82rem; line-height: 1.7; color: rgba(244, 237, 224, .58); border-left: 2px solid rgba(216, 178, 106, .5); padding-left: 1rem; margin: 0; }
+
+.pillars-dark { border-top-color: rgba(244, 237, 224, .16); margin-top: clamp(2.4rem, 5vw, 3.4rem); }
+.pillars-dark .pillar { border-right-color: rgba(244, 237, 224, .12); }
+.pillars-dark .pillar h3 { color: var(--cream); }
+.pillars-dark .pillar p { color: rgba(244, 237, 224, .68); }
+.pillars-dark .pillar:hover { background: rgba(244, 237, 224, .04); box-shadow: none; }
+.pillars-dark .pillar-num { color: var(--gold); }
+.section-dark .contested { color: rgba(244, 237, 224, .68); }
+
+/* the six proposals */
+.proposals { margin: clamp(2.6rem, 5vw, 3.6rem) 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.proposal { padding: clamp(1.5rem, 3vw, 2.4rem); background: rgba(255, 255, 255, .55); border: 1px solid rgba(20, 81, 59, .16); border-radius: 3px; }
+.proposal-num { font-family: var(--mono); font-size: .62rem; letter-spacing: .2em; color: var(--green); }
+.proposal h3 { font-size: clamp(1.28rem, 2.4vw, 1.7rem); margin: .5rem 0 1.4rem; color: var(--ink); }
+.proposal dl { display: grid; gap: .95rem 2.2rem; margin: 0; }
+.proposal dt { font-family: var(--mono); font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(20, 81, 59, .74); margin-bottom: .3rem; }
+.proposal dd { margin: 0; font-size: .93rem; line-height: 1.7; color: rgba(7, 18, 14, .76); max-width: 68ch; }
+.proposal dd a { color: var(--green); border-bottom: 1px solid rgba(20, 81, 59, .28); }
+.proposal dd a:hover { color: var(--ink); }
+
+/* home page teaser for the future page */
+.future-teaser { margin-top: clamp(2.4rem, 4vw, 3.4rem); max-width: 76ch; }
+.future-teaser-lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.72; color: rgba(7, 18, 14, .82); }
+.future-teaser p { font-size: 1rem; line-height: 1.75; color: rgba(7, 18, 14, .72); }
+.future-links { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 2.4rem 0 2rem; }
+.future-links a { display: block; padding: 1.6rem 1.6rem 1.6rem 0; text-decoration: none; color: inherit; transition: background .3s var(--ease); }
+.future-links a:not(:last-child) { border-right: 1px solid var(--line); }
+.future-links a:not(:first-child) { padding-left: 1.6rem; }
+.future-links a:hover { background: rgba(20, 81, 59, .04); }
+.future-links span { display: block; font-family: var(--mono); font-size: .58rem; letter-spacing: .2em; color: var(--gold); margin-bottom: 1.4rem; }
+.future-links strong { display: block; font-family: var(--display); font-size: 1.18rem; font-weight: 600; line-height: 1.25; color: var(--ink); margin-bottom: .5rem; }
+.future-links em { font-style: normal; font-size: .86rem; line-height: 1.6; color: rgba(7, 18, 14, .6); }
+.future-cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.8rem; }
+
+/* editorial detail across every page */
+.section-head h2, .section-head h1, .block-head h3, .proposal h3, .pillar h3 { text-wrap: balance; }
+.lede, .block-copy p, .split-copy p, .future-teaser p, .proposal dd { text-wrap: pretty; }
+
+@media (min-width: 860px) {
+  .proposal dl { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 760px) {
+  .future-links { grid-template-columns: 1fr; }
+  .future-links a:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line); }
+  .future-links a:not(:first-child) { padding-left: 0; }
+  .read-first li { font-size: .9rem; }
+}
+
+/* reading meta under the page title */
+.reading-meta {
+  font-family: var(--mono); font-size: .56rem; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(7, 18, 14, .48); margin: 1rem 0 0;
+}
+.section-dark .reading-meta,
+.section-genocide .reading-meta,
+.section-border .reading-meta,
+.section-india .reading-meta { color: rgba(244, 237, 224, .5); }

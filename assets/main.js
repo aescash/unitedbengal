@@ -350,3 +350,35 @@
   /* ── first paint ─────────────────────────────────────── */
   onScroll();
 })();
+
+/* ═══════════════════════════════════════════════════════════
+   Reading meta: chapter number and estimated reading time.
+   Computed from the page itself, so it cannot go stale.
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+
+  const order = ["history.html", "1947.html", "1971.html", "borders.html", "india.html", "bangladesh.html", "future.html"];
+  const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const position = order.indexOf(page);
+  if (position === -1) return;
+
+  const head = document.querySelector(".page-first .section-head, .page-first .wrap > .section-head");
+  const heading = head && head.querySelector("h1");
+  if (!heading || head.querySelector(".reading-meta")) return;
+
+  const main = document.querySelector("main");
+  if (!main) return;
+
+  const text = (main.innerText || main.textContent || "").trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  if (words < 200) return;
+
+  const minutes = Math.max(3, Math.round(words / 220));
+  const label = position === 6 ? "Future programme" : "Chapter " + String(position + 1).padStart(2, "0");
+
+  const meta = document.createElement("p");
+  meta.className = "reading-meta";
+  meta.textContent = label + " · about " + minutes + " minutes to read · " + words.toLocaleString("en-GB") + " words";
+  heading.after(meta);
+})();
