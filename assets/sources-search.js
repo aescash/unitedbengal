@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    UNITED BENGAL — search the citation archive
-   Filters the seven citation groups in place. No dependencies,
+   Filters the citation groups in place. No dependencies,
    no network, no stored data. The page works without it.
    ═══════════════════════════════════════════════════════════ */
 
@@ -32,6 +32,23 @@
   });
 
   const total = entries.reduce(function (n, e) { return n + e.list.length; }, 0);
+  const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  const groupWord = WORDS[entries.length] || String(entries.length);
+
+  /* counts are read from the page, so the numbers can never drift again */
+  function syncCounts() {
+    const heading = document.querySelector(".src-index h4");
+    if (heading) {
+      heading.textContent = total + " citations in " + groupWord + " groups — jump to one";
+    }
+    entries.forEach(function (e) {
+      if (!e.group.id) return;
+      const link = document.querySelector('.src-index a[href="#' + e.group.id + '"] span');
+      if (link) link.textContent = String(e.list.length);
+    });
+  }
+
+  syncCounts();
 
   function badge(heading, text) {
     if (!heading) return;
@@ -55,7 +72,7 @@
     if (index) index.hidden = false;
     clearBtn.hidden = true;
     input.setAttribute("aria-invalid", "false");
-    status.textContent = total + " citations across seven groups.";
+    status.textContent = total + " citations across " + groupWord + " groups.";
   }
 
   function filter(raw) {
