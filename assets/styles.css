@@ -871,7 +871,7 @@ img[src$="shadhin-bangla-betar-1971.webp"] { object-position: 50% 10%; }
 .record-src a { color: rgba(244, 237, 224, .6); border-bottom: 1px solid rgba(216, 178, 106, .3); }
 
 /* ── sources page ───────────────────────────────────────── */
-.src-url { font-family: var(--mono); font-size: .56rem; letter-spacing: .04em; color: rgba(244, 237, 224, .35); }
+.src-url { font-family: var(--mono); font-size: .64rem; line-height: 1.6; letter-spacing: .03em; color: rgba(244, 237, 224, .35); }
 #sources .block-copy p { max-width: 74ch; }
 #sources .inc-count { font-size: .6rem; }
 
@@ -1066,7 +1066,7 @@ img[src$="shadhin-bangla-betar-1971.webp"] { object-position: 50% 10%; }
 
 /* long source urls and filenames must wrap on a phone */
 .src-url, .incidents .inc-count, .chapter-sources li, .record-src, .stat-strip-src { overflow-wrap: anywhere; }
-.src-url { color: rgba(244, 237, 224, .48); }
+.src-url { color: rgba(244, 237, 224, .62); }
 
 /* small-text contrast: alpha values that sat near 4:1 */
 .start-here-label { color: rgba(7, 18, 14, .56); }
@@ -1178,4 +1178,118 @@ h1 .h1-name { font-weight: 800; letter-spacing: -.02em; }
   .nav-toggle { display: none; }
   .site-header { padding: .85rem 0; }
   .site-header.is-scrolled { padding: .6rem 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   THE FUTURE — the next hundred years, and what a union
+   would have to build. Light surface, same type system.
+   ═══════════════════════════════════════════════════════════ */
+
+.section-future { background: linear-gradient(180deg, #f7f2e6 0%, #f1e9d9 60%, #ece3d1 100%); }
+
+.future-pillars .pillar-num { font-size: .72rem; letter-spacing: .22em; color: var(--green); }
+.future-pillars .pillar h3 { font-size: clamp(1.2rem, 1.8vw, 1.45rem); }
+.future-pillars .pillar p { font-size: .94rem; }
+
+.future-copy { margin-top: clamp(2.6rem, 5vw, 4rem); max-width: 74ch; }
+.future-copy p { font-size: 1.02rem; line-height: 1.78; color: rgba(7, 18, 14, .76); }
+.future-copy .src-url {
+  display: block; margin-top: .55rem;
+  font-family: var(--body); font-size: .78rem; line-height: 1.6; letter-spacing: 0;
+  color: rgba(7, 18, 14, .52);
+}
+.future-copy .src-url a { color: var(--green); border-bottom: 1px solid rgba(20, 81, 59, .28); }
+.future-copy .src-url a:hover { color: var(--ink); border-bottom-color: var(--gold); }
+
+.manifesto {
+  margin-top: clamp(2.6rem, 5vw, 4rem); padding: clamp(1.5rem, 3vw, 2.4rem);
+  border: 1px solid var(--line); border-left: 2px solid var(--gold); border-radius: 4px;
+  background: rgba(255, 255, 255, .55);
+}
+.manifesto h3 {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .8rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem); margin-bottom: 1.3rem;
+}
+.manifesto-tag {
+  font-family: var(--mono); font-size: .56rem; font-weight: 500; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--green);
+  border: 1px solid rgba(20, 81, 59, .3); border-radius: 999px; padding: .25rem .6rem;
+}
+.manifesto ol { display: grid; gap: .9rem; counter-reset: mf; }
+.manifesto li {
+  counter-increment: mf; position: relative; padding-left: 2.1rem;
+  font-size: .96rem; line-height: 1.7; color: rgba(7, 18, 14, .76);
+}
+.manifesto li::before {
+  content: counter(mf, decimal-leading-zero); position: absolute; left: 0; top: .2rem;
+  font-family: var(--mono); font-size: .62rem; color: var(--gold);
+}
+.manifesto li strong { color: var(--ink); font-weight: 600; }
+.manifesto-note { margin: 1.5rem 0 0; font-size: .82rem; line-height: 1.7; color: rgba(7, 18, 14, .55); }
+
+/* the source list on a light surface */
+.section-future .chapter-sources { border-top-color: var(--line); }
+.section-future .chapter-sources h4 { color: var(--green); }
+.section-future .chapter-sources li { color: rgba(7, 18, 14, .66); }
+.section-future .chapter-sources a { color: var(--ink); border-bottom-color: rgba(20, 81, 59, .3); }
+.section-future .chapter-sources a:hover { color: var(--green); }
+
+@media (max-width: 760px) {
+  .future-copy p { font-size: .98rem; }
+  .manifesto li { font-size: .92rem; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SOURCES ARCHIVE — search, counts, filtered groups
+   ═══════════════════════════════════════════════════════════ */
+
+[hidden] { display: none !important; }
+
+.src-tools {
+  margin: 0 0 1.8rem; padding: 1.3rem 1.4rem 1.25rem;
+  border: 1px solid rgba(244, 237, 224, .16); border-left: 2px solid var(--gold);
+  border-radius: 3px; background: rgba(244, 237, 224, .04);
+}
+.src-tools-label {
+  display: block; font-family: var(--mono); font-size: .6rem; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: .8rem;
+}
+.src-tools-row { display: flex; gap: .6rem; align-items: stretch; }
+.src-search {
+  flex: 1 1 auto; min-width: 0;
+  padding: .8rem 1rem; border-radius: 3px;
+  border: 1px solid rgba(244, 237, 224, .22); background: rgba(7, 18, 14, .4);
+  color: var(--cream); font: inherit; font-size: .95rem;
+  transition: border-color .25s, background .25s;
+}
+.src-search::placeholder { color: rgba(244, 237, 224, .42); }
+.src-search:focus { outline: 2px solid var(--gold); outline-offset: 2px; border-color: rgba(216, 178, 106, .6); }
+.src-search[aria-invalid="true"] { border-color: rgba(179, 52, 31, .9); }
+.src-clear {
+  flex: none; padding: .7rem 1rem; border-radius: 3px;
+  border: 1px solid rgba(216, 178, 106, .45); color: var(--gold-soft);
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  transition: background .25s, color .25s;
+}
+.src-clear:hover { background: rgba(216, 178, 106, .16); color: var(--cream); }
+.src-tools-hint { margin: .8rem 0 0; font-size: .76rem; line-height: 1.6; color: rgba(244, 237, 224, .52); }
+.src-tools-hint kbd {
+  font-family: var(--mono); font-size: .7rem; padding: .05rem .35rem;
+  border: 1px solid rgba(244, 237, 224, .3); border-radius: 3px;
+}
+.src-search-status {
+  margin: .7rem 0 0; font-family: var(--mono); font-size: .62rem;
+  letter-spacing: .06em; color: var(--gold-soft);
+}
+.src-group-count {
+  margin-left: .7rem; padding: .1rem .45rem;
+  font-family: var(--mono); font-size: .54rem; font-weight: 500; letter-spacing: .08em;
+  color: var(--gold); border: 1px solid rgba(216, 178, 106, .4); border-radius: 999px;
+}
+.chapter-sources.is-filtered { border-top-color: rgba(216, 178, 106, .55); }
+
+@media (max-width: 560px) {
+  .src-tools { padding: 1.1rem 1rem; }
+  .src-tools-row { flex-wrap: wrap; }
+  .src-clear { width: 100%; }
 }
