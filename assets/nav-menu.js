@@ -1,0 +1,113 @@
+/* ═══════════════════════════════════════════════════════════
+   UNITED BENGAL — navigation menus and back-to-top
+   Six primary destinations with panels. Works without JS:
+   every panel link is also reachable from the footer.
+   ═══════════════════════════════════════════════════════════ */
+
+(function () {
+  "use strict";
+
+  var triggers = Array.prototype.slice.call(document.querySelectorAll(".nav-trigger"));
+  var desktop = window.matchMedia("(min-width: 1001px)");
+  var suppressUntil = 0;
+
+  function panelOf(trigger) {
+    return document.getElementById(trigger.getAttribute("aria-controls"));
+  }
+
+  function close(trigger) {
+    var panel = panelOf(trigger);
+    trigger.setAttribute("aria-expanded", "false");
+    if (panel) panel.hidden = true;
+  }
+
+  function closeAll(except) {
+    triggers.forEach(function (t) {
+      if (t !== except) close(t);
+    });
+  }
+
+  function open(trigger) {
+    closeAll(trigger);
+    var panel = panelOf(trigger);
+    trigger.setAttribute("aria-expanded", "true");
+    if (panel) panel.hidden = false;
+  }
+
+  triggers.forEach(function (trigger) {
+    var panel = panelOf(trigger);
+
+    trigger.addEventListener("click", function () {
+      var isOpen = trigger.getAttribute("aria-expanded") === "true";
+      if (isOpen) {
+        close(trigger);
+        /* keep a hover from re-opening what a click just closed */
+        suppressUntil = Date.now() + 500;
+        return;
+      }
+      open(trigger);
+    });
+
+    trigger.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowDown" && panel) {
+        event.preventDefault();
+        open(trigger);
+        var first = panel.querySelector("a");
+        if (first) first.focus();
+      }
+      if (event.key === "Escape") close(trigger);
+    });
+
+    if (panel) {
+      panel.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          close(trigger);
+          trigger.focus();
+        }
+      });
+    }
+
+    var group = trigger.parentElement;
+    if (group && panel) {
+      group.addEventListener("mouseenter", function () {
+        if (desktop.matches && Date.now() > suppressUntil) open(trigger);
+      });
+      group.addEventListener("mouseleave", function () {
+        if (desktop.matches) close(trigger);
+      });
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest || !event.target.closest(".nav-group")) closeAll(null);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeAll(null);
+  });
+
+  if (desktop.addEventListener) {
+    desktop.addEventListener("change", function () { closeAll(null); });
+  }
+
+  /* ── back to top ─────────────────────────────────────── */
+  var button = document.createElement("button");
+  button.type = "button";
+  button.className = "to-top";
+  button.setAttribute("aria-label", "Back to top");
+  button.innerHTML = '<span aria-hidden="true">\u2191</span>';
+  document.body.appendChild(button);
+
+  button.addEventListener("click", function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+
+  function onScroll() {
+    if (window.scrollY > 1200) button.classList.add("is-visible");
+    else button.classList.remove("is-visible");
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();

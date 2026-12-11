@@ -39,7 +39,7 @@
   function syncCounts() {
     const heading = document.querySelector(".src-index h4");
     if (heading) {
-      heading.textContent = total + " citations in " + groupWord + " groups — jump to one";
+      heading.textContent = total + " citations in " + groupWord + " categories — jump to one";
     }
     entries.forEach(function (e) {
       if (!e.group.id) return;
@@ -72,7 +72,7 @@
     if (index) index.hidden = false;
     clearBtn.hidden = true;
     input.setAttribute("aria-invalid", "false");
-    status.textContent = total + " citations across " + groupWord + " groups.";
+    status.textContent = total + " citations in " + groupWord + " categories.";
   }
 
   function filter(raw) {
