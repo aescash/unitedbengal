@@ -359,7 +359,10 @@
   "use strict";
 
   const order = ["history.html", "1947.html", "1971.html", "borders.html", "india.html", "bangladesh.html", "future.html"];
-  const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  /* the live site serves /future and /1947, the local server /future.html */
+  let page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (!page) page = "index.html";
+  if (page.indexOf(".") === -1) page += ".html";
   const position = order.indexOf(page);
   if (position === -1) return;
 
