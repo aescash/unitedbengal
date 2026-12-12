@@ -1515,6 +1515,41 @@ h1 .h1-name { font-weight: 800; letter-spacing: -.02em; }
 .src-index-note { font-size: .84rem; line-height: 1.65; color: rgba(7, 18, 14, .6); max-width: 74ch; margin: -.4rem 0 2.2rem; }
 .src-index-note a { color: var(--green); border-bottom: 1px solid rgba(20, 81, 59, .3); }
 
+/* ── status notes, process steps and privacy ────────────── */
+.status-note {
+  margin: 1.2rem 0 0; max-width: 68ch; font-size: .84rem; line-height: 1.65;
+  color: rgba(7, 18, 14, .6); padding-left: .9rem; border-left: 2px solid var(--gold);
+}
+.section-dark .status-note { color: rgba(244, 237, 224, .66); }
+
+.contact-grid-single { grid-template-columns: 1fr; }
+.contact-grid-single a { border-right: 0; padding-right: 0; max-width: 68ch; }
+
+.circle-note {
+  margin-top: 1.4rem; max-width: 68ch; font-size: .84rem; line-height: 1.65;
+  color: rgba(7, 18, 14, .58);
+}
+
+.method-steps { margin-top: 2.8rem; max-width: 74ch; }
+.method-steps h3 { font-size: 1.3rem; margin-bottom: 1.2rem; color: var(--cream); }
+.section-dark .method-steps .demands li { color: rgba(244, 237, 224, .72); }
+
+.privacy-note {
+  max-width: 74ch; margin-top: 2.8rem; padding-top: 1.8rem;
+  border-top: 1px solid rgba(244, 237, 224, .16);
+}
+.privacy-note h3 { font-size: 1.2rem; margin-bottom: .9rem; color: var(--cream); }
+.privacy-note p { font-size: .86rem; line-height: 1.7; color: rgba(244, 237, 224, .62); }
+.privacy-note strong { color: var(--cream); font-weight: 500; }
+.privacy-note p:last-child { margin-bottom: 0; }
+
+/* a light card inside a dark section would otherwise turn grey */
+.section-dark .mini-card { background: rgba(244, 237, 224, .06); border-color: rgba(244, 237, 224, .16); }
+.section-dark .mini-card h3 { color: var(--cream); }
+.section-dark .mini-card p { color: rgba(244, 237, 224, .68); }
+.section-dark .mini-card:hover { background: rgba(244, 237, 224, .1); box-shadow: 0 30px 50px -40px rgba(0, 0, 0, .8); }
+.section-dark .mini-num { color: var(--gold-soft); }
+
 /* homepage gateway band */
 .start-here .gateway-head { display: grid; gap: .6rem; margin-bottom: 1.4rem; }
 .gateway { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line); }

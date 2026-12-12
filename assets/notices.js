@@ -1,12 +1,26 @@
+/* ═══════════════════════════════════════════════════════════
+   UNITED BENGAL — notices
+   One loader for both places notices appear: the header panel
+   (id="noticesPanelList") and the notices page (id="noticeList").
+   Every state is explicit: loading, published, empty, error with
+   a retry. A visitor never sits on "Loading notices…" for ever.
+   ═══════════════════════════════════════════════════════════ */
+
 (function () {
   "use strict";
 
-  const list = document.getElementById("noticesPanelList");
-  if (!list) return;
+  var containers = [
+    document.getElementById("noticesPanelList"),
+    document.getElementById("noticeList")
+  ].filter(Boolean);
 
-  const SEEN_KEY = "ub-notices-seen";
-  const dot = document.getElementById("noticesDot");
+  if (!containers.length) return;
 
+  var SEEN_KEY = "ub-notices-seen";
+  var dot = document.getElementById("noticesDot");
+  var TIMEOUT_MS = 9000;
+
+  /* ── unread dot ─────────────────────────────────────── */
   function markSeen() {
     if (dot) dot.setAttribute("data-unread", "false");
     try { window.localStorage.setItem(SEEN_KEY, "1"); }
@@ -21,9 +35,10 @@
 
   document.addEventListener("ub:notices-opened", markSeen);
 
+  /* ── helpers ────────────────────────────────────────── */
   function formatDate(value) {
     if (!value) return "";
-    const date = new Date(value + "T12:00:00Z");
+    var date = new Date(value + "T12:00:00Z");
     if (Number.isNaN(date.getTime())) return value;
     return date.toLocaleDateString("en-GB", {
       day: "numeric",
@@ -33,79 +48,144 @@
     });
   }
 
-  function empty(message) {
-    list.textContent = "";
-    const p = document.createElement("p");
-    p.className = "notice-empty";
-    p.textContent = message;
-    list.appendChild(p);
+  function clearAll() {
+    containers.forEach(function (list) { list.textContent = ""; });
   }
 
-  fetch("notices.json", { cache: "no-store" })
-    .then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.json();
-    })
-    .then(function (data) {
-      const notices = Array.isArray(data.notices) ? data.notices.slice() : [];
-      notices.sort(function (a, b) {
-        return String(b.date || "").localeCompare(String(a.date || ""));
-      });
+  function showState(message, options) {
+    var opts = options || {};
+    clearAll();
+    containers.forEach(function (list) {
+      list.setAttribute("aria-busy", opts.busy ? "true" : "false");
 
-      if (!notices.length) {
-        empty("No notices have been published yet.");
-        return;
+      var p = document.createElement("p");
+      p.className = "notice-empty";
+      if (opts.error) p.setAttribute("role", "alert");
+      p.textContent = message;
+      list.appendChild(p);
+
+      if (opts.retry) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "notice-retry";
+        button.textContent = "Try again";
+        button.addEventListener("click", load);
+        list.appendChild(button);
       }
-
-      list.textContent = "";
-
-      notices.forEach(function (notice) {
-        const item = document.createElement("article");
-        item.className = "notice-item";
-
-        const date = document.createElement("time");
-        date.className = "notice-date";
-        date.dateTime = notice.date || "";
-        date.textContent = formatDate(notice.date);
-
-        const body = document.createElement("div");
-        body.className = "notice-body";
-
-        const title = document.createElement("h3");
-        title.textContent = notice.title || "Notice";
-        body.appendChild(title);
-
-        if (notice.summary) {
-          const summary = document.createElement("p");
-          summary.textContent = notice.summary;
-          body.appendChild(summary);
-        }
-
-        const download = document.createElement("div");
-        download.className = "notice-download";
-
-        if (notice.pdf) {
-          const link = document.createElement("a");
-          link.href = notice.pdf;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.type = "application/pdf";
-          link.textContent = "Download PDF";
-          download.appendChild(link);
-        }
-
-        const size = document.createElement("span");
-        size.className = "notice-size";
-        size.textContent = "PDF" + (notice.size && notice.size !== "PDF" ? " · " + notice.size : "");
-        download.appendChild(size);
-
-        item.appendChild(date);
-        item.appendChild(body);
-        item.appendChild(download);
-        list.appendChild(item);
-      });
-    })
-    .catch(function () {
-      empty("Could not load notices right now. Please try again later.");
     });
+  }
+
+  /* ── render one notice ──────────────────────────────── */
+  function noticeNode(notice) {
+    var item = document.createElement("article");
+    item.className = "notice-item";
+
+    var date = document.createElement("time");
+    date.className = "notice-date";
+    date.dateTime = notice.date || "";
+    date.textContent = formatDate(notice.date);
+
+    var body = document.createElement("div");
+    body.className = "notice-body";
+
+    var title = document.createElement("h3");
+    title.textContent = notice.title || "Notice";
+    body.appendChild(title);
+
+    if (notice.summary) {
+      var summary = document.createElement("p");
+      summary.textContent = notice.summary;
+      body.appendChild(summary);
+    }
+
+    var download = document.createElement("div");
+    download.className = "notice-download";
+
+    if (notice.pdf) {
+      var link = document.createElement("a");
+      link.href = notice.pdf;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.type = "application/pdf";
+      link.textContent = "Download PDF";
+      download.appendChild(link);
+    } else {
+      var none = document.createElement("span");
+      none.className = "notice-size";
+      none.textContent = "No PDF attached";
+      download.appendChild(none);
+    }
+
+    if (notice.size) {
+      var size = document.createElement("span");
+      size.className = "notice-size";
+      size.textContent = "PDF · " + notice.size;
+      download.appendChild(size);
+    }
+
+    item.appendChild(date);
+    item.appendChild(body);
+    item.appendChild(download);
+    return item;
+  }
+
+  /* ── load ───────────────────────────────────────────── */
+  var loading = false;
+
+  function load() {
+    if (loading) return;
+    loading = true;
+
+    showState("Loading notices…", { busy: true });
+
+    var done = false;
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = window.setTimeout(function () {
+      if (done) return;
+      done = true;
+      if (controller) controller.abort();
+      loading = false;
+      showState("The notices service did not answer in time.", { error: true, retry: true });
+    }, TIMEOUT_MS);
+
+    fetch("notices.json", { cache: "no-store", signal: controller ? controller.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (done) return;
+        done = true;
+        window.clearTimeout(timer);
+        loading = false;
+
+        var notices = Array.isArray(data.notices) ? data.notices.slice() : [];
+        notices.sort(function (a, b) {
+          return String(b.date || "").localeCompare(String(a.date || ""));
+        });
+
+        if (!notices.length) {
+          showState("No notices have been published yet.", {});
+          return;
+        }
+
+        clearAll();
+        containers.forEach(function (list) {
+          list.setAttribute("aria-busy", "false");
+          notices.forEach(function (notice) {
+            list.appendChild(noticeNode(notice));
+          });
+        });
+      })
+      .catch(function (error) {
+        if (done) return;
+        done = true;
+        window.clearTimeout(timer);
+        loading = false;
+        if (error && error.name === "AbortError") return;
+        showState("The notices could not be loaded.", { error: true, retry: true });
+      });
+  }
+
+  load();
 })();

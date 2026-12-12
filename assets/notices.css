@@ -31,6 +31,22 @@
   .notice-download { flex-direction: row; align-items: center; gap: .8rem; margin-top: .5rem; }
 }
 
+/* the header panel is dark, so an empty or failed state needs light text */
+.notices-panel .notice-empty { color: rgba(244, 237, 224, .62); }
+.notices-panel .notice-empty a { color: var(--gold); }
+
+/* retry button for the error state, in the panel and on the page */
+.notice-retry {
+  display: inline-flex; align-items: center; gap: .4rem; margin: .2rem 0 1rem;
+  padding: .5rem 1rem; border-radius: 999px;
+  border: 1px solid currentColor; background: transparent; color: inherit;
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .12em;
+  text-transform: uppercase; cursor: pointer; transition: color .25s, border-color .25s;
+}
+.notice-retry:hover, .notice-retry:focus-visible { color: var(--green); }
+.notices-panel .notice-retry { color: var(--cream); margin: .4rem 0 .7rem; }
+.notices-panel .notice-retry:hover { color: var(--gold); }
+
 /* header behaviour on small screens lives in styles.css: the menu there is a
    fixed accordion opened by the Menu button. Keep nothing here that re-flows
    .nav, or it will override the accordion. */
