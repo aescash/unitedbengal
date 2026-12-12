@@ -94,6 +94,7 @@
   function closeNav() {
     if (!nav || !toggle) return;
     nav.classList.remove("is-open");
+    if (header) header.classList.remove("is-nav-open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
     toggle.textContent = "Menu";
@@ -102,6 +103,7 @@
       if (toggle && nav) {
     toggle.addEventListener("click", function () {
       const open = nav.classList.toggle("is-open");
+      if (header) header.classList.toggle("is-nav-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       toggle.textContent = open ? "Close" : "Menu";

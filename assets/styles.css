@@ -112,6 +112,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .brand-type strong { font-family: var(--display); font-size: 1.06rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
 .brand-type em { font-family: "Noto Serif Bengali", serif; font-size: .72rem; font-style: normal; color: rgba(7, 18, 14, .55); }
 
+/* pages that open on a dark section: the header text turns light until the
+   paper background arrives on scroll, and back to ink while the menu is open */
+.site-header--on-dark:not(.is-scrolled):not(.is-nav-open) .brand-type strong { color: var(--cream); }
+.site-header--on-dark:not(.is-scrolled):not(.is-nav-open) .brand-type em { color: rgba(244, 237, 224, .62); }
+@media (min-width: 1001px) {
+  .site-header--on-dark:not(.is-scrolled):not(.is-nav-open) .nav-primary { color: rgba(244, 237, 224, .8); }
+  .site-header--on-dark:not(.is-scrolled):not(.is-nav-open) .nav-primary:hover,
+  .site-header--on-dark:not(.is-scrolled):not(.is-nav-open) .nav-group.is-current > .nav-primary { color: var(--cream); }
+  .site-header--on-dark:not(.is-scrolled):not(.is-nav-open) .notices-btn { color: rgba(244, 237, 224, .8); }
+}
+
 .nav { display: flex; gap: 1.1rem; }
 .nav a {
   font-size: .8rem; font-weight: 500; letter-spacing: .01em; color: rgba(7, 18, 14, .72);
@@ -1148,7 +1159,7 @@ img[src$="shadhin-bangla-betar-1971.webp"] { object-position: 50% 10%; }
 h1 .h1-name { font-weight: 800; letter-spacing: -.02em; }
 .page-sub {
   font-family: var(--display); font-style: italic; font-size: clamp(1.1rem, 2.2vw, 1.5rem);
-  line-height: 1.35; color: var(--green); margin: 1rem 0 0; max-width: 30ch;
+  line-height: 1.35; color: var(--green); margin: 1rem 0 1.5rem; max-width: 30ch;
 }
 .section-dark .page-sub, .section-genocide .page-sub { color: var(--gold); }
 
