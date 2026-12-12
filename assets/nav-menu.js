@@ -10,6 +10,7 @@
   var triggers = Array.prototype.slice.call(document.querySelectorAll(".nav-trigger"));
   var desktop = window.matchMedia("(min-width: 1001px)");
   var suppressUntil = 0;
+  var hoverOpenedAt = 0;
 
   function panelOf(trigger) {
     return document.getElementById(trigger.getAttribute("aria-controls"));
@@ -56,6 +57,12 @@
     trigger.addEventListener("click", function () {
       var isOpen = trigger.getAttribute("aria-expanded") === "true";
       if (isOpen) {
+        /* The pointer entering the trigger already opened the panel, so the
+           click that follows must not close it again. */
+        if (desktop.matches && Date.now() - hoverOpenedAt < 800) {
+          hoverOpenedAt = 0;
+          return;
+        }
         close(trigger);
         /* keep a hover from re-opening what a click just closed */
         suppressUntil = Date.now() + 500;
@@ -86,7 +93,10 @@
     var group = trigger.parentElement;
     if (group && panel) {
       group.addEventListener("mouseenter", function () {
-        if (desktop.matches && Date.now() > suppressUntil) open(trigger);
+        if (desktop.matches && Date.now() > suppressUntil) {
+          open(trigger);
+          hoverOpenedAt = Date.now();
+        }
       });
       group.addEventListener("mouseleave", function () {
         if (desktop.matches) close(trigger);
