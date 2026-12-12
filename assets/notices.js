@@ -125,6 +125,7 @@
     }
 
     if (notice.size) {
+      download.appendChild(document.createTextNode(" "));
       var size = document.createElement("span");
       size.className = "notice-size";
       size.textContent = "PDF · " + notice.size;
@@ -132,7 +133,9 @@
     }
 
     item.appendChild(date);
+    item.appendChild(document.createTextNode(" "));
     item.appendChild(body);
+    item.appendChild(document.createTextNode(" "));
     item.appendChild(download);
     return item;
   }

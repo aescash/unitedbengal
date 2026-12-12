@@ -167,6 +167,30 @@
       if (window.innerWidth > 760 || noticesPanel.hidden) return;
       /* keep the panel open; it is scrollable and full width */
     });
+
+    /* Safety net: if assets/notices.js never runs (blocked, failed to load,
+       or an old cached copy), the page must not sit on "Loading notices…". */
+    window.setTimeout(function () {
+      ["noticesPanelList", "noticeList"].forEach(function (id) {
+        var list = document.getElementById(id);
+        if (!list) return;
+        var text = (list.textContent || "").trim();
+        if (text.indexOf("Loading notices") === -1) return;
+        list.textContent = "";
+        list.setAttribute("aria-busy", "false");
+        var p = document.createElement("p");
+        p.className = "notice-empty";
+        p.setAttribute("role", "alert");
+        p.textContent = "Notices could not be loaded. Please try again.";
+        var retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "notice-retry";
+        retry.textContent = "Try again";
+        retry.addEventListener("click", function () { window.location.reload(); });
+        list.appendChild(p);
+        list.appendChild(retry);
+      });
+    }, 12000);
   }
 
   /* ── reveal on scroll ────────────────────────────────── */

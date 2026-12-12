@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#07120e" />
+<title>The land in 3D — United Bengal</title>
+<meta name="description" content="An interactive terrain map of Bengal: present-day Bangladesh with its rivers and hills, and the founding circle's 21-unit vision drawn over the same real ground." />
+<link rel="canonical" href="https://unitedbengal.aescash.workers.dev/map" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="United Bengal" />
+<meta property="og:title" content="The land in 3D" />
+<meta property="og:description" content="Present-day Bangladesh and the 21-unit vision on a real terrain map." />
+<meta property="og:url" content="https://unitedbengal.aescash.workers.dev/map" />
+<meta property="og:image" content="https://unitedbengal.aescash.workers.dev/assets/share.svg" />
+<meta property="og:image:type" content="image/svg+xml" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="United Bengal — one delta, one language, one future" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://unitedbengal.aescash.workers.dev/assets/share.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+<link rel="icon" type="image/webp" href="assets/flag-united-bengal.webp" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/mark.svg" />
+<link rel="stylesheet" href="assets/styles.css" />
+<link rel="stylesheet" href="assets/notices.css" />
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+<link rel="stylesheet" href="assets/map.css" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="United Bengal — home">
+      <img class="brand-flag" src="assets/flag-united-bengal.webp" alt="Flag of United Bengal" width="47" height="28" />
+      <span class="brand-type">
+        <strong>United Bengal</strong>
+        <em lang="bn">সংযুক্ত বাংলা</em>
+      </span>
+    </a>
+
+        <nav class="nav" id="nav" aria-label="Main">
+      <a class="nav-primary" href="index.html">Home</a>
+      <div class="nav-group">
+        <button class="nav-primary nav-trigger" type="button" aria-expanded="false" aria-controls="menu-history">Our History<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="menu-history" hidden>
+          <a class="nav-panel-all" href="our-history.html"><span>Start here</span> <strong>Our History</strong></a>
+          <a href="our-history.html"><strong>Overview</strong> <span>The whole record in one place</span></a>
+          <a href="history.html"><strong>Bengal before 1947</strong> <span>Prologue · Plassey to 1952</span></a>
+          <a href="1947.html"><strong>The partition of 1947</strong> <span>Chapter one · the Free State</span></a>
+          <a href="1971.html"><strong>The war of 1971</strong> <span>Chapter two · nine months</span></a>
+          <a href="borders.html"><strong>Life across the border</strong> <span>Chapter three · the register</span></a>
+          <a href="india.html"><strong>Bengal and India</strong> <span>Chapter four · Farakka and the fence</span></a>
+          <a href="bangladesh.html"><strong>From Bengal to Bangladesh</strong> <span>Chapter five · the new state</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-primary nav-trigger" type="button" aria-expanded="false" aria-controls="menu-vision">Our Vision<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="menu-vision" hidden>
+          <a class="nav-panel-all" href="our-vision.html"><span>Start here</span> <strong>Our Vision</strong></a>
+          <a href="our-vision.html"><strong>Overview</strong> <span>The land, the water, the plan</span></a>
+          <a href="map.html" aria-current="page"><strong>The interactive map</strong> <span>Real terrain, rivers, 21 units</span></a>
+          <a href="our-vision.html#geography"><strong>The geographical vision</strong> <span>Twenty-one units, one watershed</span></a>
+          <a href="future.html"><strong>The Future of Bengal</strong> <span>2050, 2100, 2200</span></a>
+          <a href="future.html#the-water"><strong>Climate and survival</strong> <span>Sea level, salt, rivers, food</span></a>
+          <a href="future.html#the-people"><strong>People and the economy</strong> <span>Settlement, ports, technology</span></a>
+          <a href="future.html#the-programme"><strong>The six proposals</strong> <span>Problem, evidence, solution</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-primary nav-trigger" type="button" aria-expanded="false" aria-controls="menu-movement">The Movement<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="menu-movement" hidden>
+          <a class="nav-panel-all" href="the-movement.html"><span>Start here</span> <strong>The Movement</strong></a>
+          <a href="the-movement.html"><strong>About United Bengal</strong> <span>What it is, and what it is not</span></a>
+          <a href="the-movement.html#principles"><strong>Core principles</strong> <span>One delta, one language, one future</span></a>
+          <a href="the-movement.html#structure"><strong>Organisational structure</strong> <span>Circles, chapters, assembly</span></a>
+          <a href="the-movement.html#governance"><strong>Governance proposals</strong> <span>Rights before the map</span></a>
+          <a href="get-involved.html#sign"><strong>The declaration</strong> <span>One page, two languages</span></a>
+          <a href="notices.html"><strong>Official notices</strong> <span>Statements and corrections</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-primary nav-trigger" type="button" aria-expanded="false" aria-controls="menu-research">Research & Sources<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="menu-research" hidden>
+          <a class="nav-panel-all" href="research.html"><span>Start here</span> <strong>Research & Sources</strong></a>
+          <a href="research.html"><strong>Overview</strong> <span>How the archive is built</span></a>
+          <a href="sources.html"><strong>The research library</strong> <span>117 citations in six categories</span></a>
+          <a href="sources.html#src-photos"><strong>Photographs and credits</strong> <span>Every image and its licence</span></a>
+          <a href="sources.html#src-history"><strong>Historical references</strong> <span>56 documents</span></a>
+          <a href="sources.html#src-politics"><strong>Political and constitutional</strong> <span>30 statutes and reports</span></a>
+          <a href="sources.html#src-climate"><strong>Climate research</strong> <span>Sea level, salinity, erosion</span></a>
+          <a href="sources.html#standards"><strong>Editorial standard</strong> <span>How a claim gets on the site</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-primary nav-trigger" type="button" aria-expanded="false" aria-controls="menu-involved">Get Involved<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="menu-involved" hidden>
+          <a class="nav-panel-all" href="get-involved.html"><span>Start here</span> <strong>Get Involved</strong></a>
+          <a href="get-involved.html"><strong>Overview</strong> <span>Three ways to begin</span></a>
+          <a href="get-involved.html#sign"><strong>Sign the declaration</strong> <span>Add your name</span></a>
+          <a href="get-involved.html#circle"><strong>Start a circle</strong> <span>Five people is enough</span></a>
+          <a href="get-involved.html#contact"><strong>Contact</strong> <span>Write to a person</span></a>
+          <a href="index.html#join"><strong>The declaration on the home page</strong> <span>Read the pledge first</span></a>
+        </div>
+      </div>
+      <button class="notices-btn" id="noticesBtn" type="button" aria-label="Notices" aria-controls="noticesPanel" aria-expanded="false">
+        <svg class="notices-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M6 3.5h8.5L19 8v12.5H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M14 3.5V8h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M8.5 12h8M8.5 15.5h5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <span class="notices-dot" id="noticesDot" aria-hidden="true"></span>
+      </button>
+    </nav>
+
+    <a class="btn btn-small btn-solid header-cta" href="index.html#join">Sign the declaration</a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">Menu</button>
+  </div>
+  <div class="notices-panel" id="noticesPanel" hidden>
+    <div class="wrap notices-panel-inner">
+      <p class="notices-panel-kicker">Notices</p>
+      <div class="notices-panel-list" id="noticesPanelList">
+        <p class="notice-empty">Loading notices…</p>
+      </div>
+      <a class="notices-panel-all" href="notices.html">All notices</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section map-hero" id="top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap crumbs-inner"><a href="index.html">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="our-vision.html">Our Vision</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">The land in 3D</span></div></nav>
+      <div class="section-head">
+        <p class="eyebrow eyebrow-light"><span class="dot"></span> Geography, not a poster</p>
+        <h1><span class="h1-year">The land as it is</span><span class="h1-name">The delta in three dimensions</span></h1>
+        <p class="page-sub">Real elevation. Real rivers. Two political readings of the same ground.</p>
+        <p class="lede">
+          The terrain below is real: elevation comes from measured radar data, the coastline and
+          rivers from survey data. Bangladesh is shown as it exists today. The 21-unit vision is
+          laid over the same ground, on the founding circle's own drawing, and is labelled as a
+          proposal wherever it appears.
+        </p>
+      </div>
+    </div>
+
+    <div class="map-stage" id="mapStage">
+      <div class="map-viewport" id="mapViewport">
+        <div class="ub-map" id="ubMap" role="application" aria-label="Interactive terrain map of Bangladesh and the 21-unit proposal. Use the mode buttons and layer list to change what is shown."></div>
+
+        <div class="map-topbar">
+          <div class="map-controls-left">
+            <div class="map-modes" role="group" aria-label="Map mode">
+              <button class="map-mode is-on" type="button" id="modeToday" aria-pressed="true">Bangladesh today</button>
+              <button class="map-mode" type="button" id="modeVision" aria-pressed="false">United Bengal vision</button>
+            </div>
+            <div class="map-modes map-styles" role="group" aria-label="Map texture">
+              <button class="map-mode is-on" type="button" id="styleTerrain" aria-pressed="true">Terrain</button>
+              <button class="map-mode" type="button" id="styleSatellite" aria-pressed="false">Satellite</button>
+            </div>
+          </div>
+          <p class="map-status" id="mapStatus" role="status" aria-live="polite">Loading terrain…</p>
+        </div>
+
+        <details class="map-layers" id="mapLayers">
+          <summary>Layers</summary>
+          <fieldset>
+            <legend>Boundaries &amp; proposal</legend>
+            <label><input type="checkbox" id="layerBorders" checked /> <span>International boundaries</span></label>
+            <label><input type="checkbox" id="layerDistricts" /> <span>Districts (64)</span></label>
+            <label><input type="checkbox" id="layerVision" /> <span>Proposed 21-unit vision</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Water, land &amp; terrain</legend>
+            <label><input type="checkbox" id="layerRivers" checked /> <span>Rivers and waterways</span></label>
+            <label><input type="checkbox" id="layerCoastal" /> <span>Coastal areas &amp; Sundarbans</span></label>
+            <label><input type="checkbox" id="layerRegions" /> <span>Geographical regions</span></label>
+            <label><input type="checkbox" id="layerCities" checked /> <span>Cities</span></label>
+            <label><input type="checkbox" id="layerTerrain" checked /> <span>3D elevation</span></label>
+            <label><input type="checkbox" id="layerHillshade" checked /> <span>Shaded relief</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Observations &amp; projections</legend>
+            <label><input type="checkbox" id="layerErosion" /> <span>River erosion &amp; accretion</span></label>
+            <div class="map-slr-group" role="group" aria-label="Sea-level rise scenarios">
+              <span class="map-slr-label">Sea-level scenario</span>
+              <div class="map-slr-pills">
+                <button type="button" class="map-slr-btn is-on" data-slr="off" aria-pressed="true">Off</button>
+                <button type="button" class="map-slr-btn" data-slr="2050" aria-pressed="false">2050</button>
+                <button type="button" class="map-slr-btn" data-slr="2100" aria-pressed="false">2100</button>
+              </div>
+            </div>
+          </fieldset>
+        </details>
+
+        <div class="map-tools">
+          <button class="map-tool" type="button" id="mapReset" aria-label="Reset the camera">Reset</button>
+          <button class="map-tool" type="button" id="mapFull" aria-label="Full screen map">Full screen</button>
+          <button class="map-tool" type="button" id="mapTour" aria-label="Replay the introduction">Intro</button>
+        </div>
+
+        <div class="map-fallback" id="mapFallback" hidden>
+          <div>
+            <h2>The map needs WebGL</h2>
+            <p>
+              This browser cannot draw the 3D terrain. The founding circle's original map is below,
+              unchanged, and the flat version on the vision page shows the same 21 units.
+            </p>
+            <p><a class="btn btn-solid" href="our-vision.html#geography">Open the vision page</a></p>
+          </div>
+        </div>
+        <div class="map-missing" id="mapMissing" hidden>
+          <p>The map library could not be loaded. The original map and the written description below still work.</p>
+        </div>
+      </div>
+
+      <div class="map-banners">
+        <p class="map-vision-note" id="visionNote" hidden>Proposed territorial vision — not an existing political boundary.</p>
+        <p class="map-climate-note" id="climateNote" hidden>Projection scenario — not today's coastline.</p>
+      </div>
+
+      <aside class="map-panel" id="mapPanel" aria-live="polite">
+        <p class="map-panel-kicker" id="panelKicker">Present-day geography</p>
+        <h2 class="map-panel-title" id="panelTitle">Bangladesh</h2>
+        <div class="map-panel-body" id="panelBody">
+          <p>Loading the panel…</p>
+        </div>
+      </aside>
+
+      <figure class="map-plate" id="mapPlate" hidden>
+        <img src="assets/bengal-regime-map.webp" alt="The founding circle's map, titled The Great Bengal Regime, with its legend reading 21 States of the Regime." width="633" height="484" loading="lazy" />
+        <figcaption>Original artwork · 21 States of the Regime · a drawing, not a survey</figcaption>
+      </figure>
+
+      <div class="map-legend" id="mapLegend">
+        <p class="map-legend-title">Legend</p>
+        <ul>
+          <li><span class="lg lg-country"></span> Existing international boundary</li>
+          <li><span class="lg lg-district"></span> Administrative district (64)</li>
+          <li><span class="lg lg-vision"></span> Proposed 21-unit vision</li>
+          <li><span class="lg lg-river"></span> Rivers &amp; waterways</li>
+          <li><span class="lg lg-terrain"></span> Terrain &amp; elevation</li>
+          <li><span class="lg lg-coastal"></span> Coastal zone &amp; Sundarbans</li>
+          <li><span class="lg lg-erosion"></span> Erosion corridor (1970–2025)</li>
+          <li><span class="lg lg-climate"></span> Climate projection (2050 / 2100)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap map-footnote">
+      <p>
+        Terrain: NASA SRTM-derived Terrarium elevation tiles (AWS Open Data). Satellite texture:
+        EOX Sentinel-2 cloudless (CC BY 4.0). Boundaries: geoBoundaries. Rivers &amp; Sundarbans:
+        OpenStreetMap (ODbL), OpenFreeMap and Natural Earth. Climate &amp; erosion figures: World Bank
+        (2024), Bangladesh Delta Plan 2100, ADB (2025) and CEGIS.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="physical">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="dot"></span> Two things at once</p>
+        <h2>The ground is not a claim.<br /><em>The claim is drawn on the ground.</em></h2>
+        <p class="lede">
+          Physical geography is measured: a coastline, a river channel, a hill. A political
+          boundary is agreed, drawn or proposed. The map keeps the two apart on purpose, and every
+          layer says which one it is.
+        </p>
+      </div>
+
+      <div class="record">
+        <ul>
+          <li><strong>Present-day Bangladesh.</strong> The internationally recognised territory, its coastline on the Bay of Bengal, its 64 districts and its rivers. The colours of the terrain are measured elevation, not policy.</li>
+          <li><strong>The 21-unit vision.</strong> The founding circle's drawing of a proposed union. Its lines are the artwork's, not a survey, and the notice above the map says so at all times.</li>
+          <li><strong>The eight groups.</strong> A reading aid on the vision page, not eight political units. The artwork counts 21 states; the grouping collects them by geography.</li>
+          <li><strong>Climate projections &amp; river observations.</strong> Sea-level scenarios (2050 and 2100) and erosion observations highlight published study zones and coastal stations without claiming that projected loss has already occurred or redrawing today's coastline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-land" id="original">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="dot"></span> The original artwork</p>
+        <h2>The founding circle's map,<br /><em>exactly as drawn.</em></h2>
+      </div>
+      <div class="land-grid">
+        <figure class="land-map">
+          <img src="assets/bengal-regime-map.webp" alt="The Great Bengal Regime map: twenty-one units across the Bengal delta, Bihar, Jharkhand, Odisha, West Bengal, Assam and the north-east." width="633" height="484" loading="lazy" />
+          <figcaption>
+            <span class="fig-label">Vision map · 2026</span>
+            The movement's original illustration. Its legend reads “21 States of the Regime”.
+            Not a survey, and not a border on the ground today.
+          </figcaption>
+        </figure>
+        <div class="land-copy">
+          <p>
+            Nothing on this page redraws it. The interactive version lays this same image over
+            real terrain so the delta's shape can be seen underneath the drawing, and the unit
+            labels come from the artwork's own names.
+          </p>
+          <ul class="land-list">
+            <li><span>01</span> Bengal delta — Dhaka, Khulna, Barishal, Chattogram</li>
+            <li><span>02</span> West Bengal — Kolkata, Howrah, the Hooghly belt</li>
+            <li><span>03</span> North Bengal — Rangpur, Rajshahi, Malda, Jalpaiguri</li>
+            <li><span>04</span> Sylhet and the Barak valley</li>
+            <li><span>05</span> The Jharkhand and Bihar plateaus</li>
+            <li><span>06</span> Odisha and the Mahanadi mouth</li>
+            <li><span>07</span> Assam, Meghalaya and the hill states</li>
+            <li><span>08</span> Tripura, Mizoram, Manipur, Nagaland</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="map-sources">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-light"><span class="dot"></span> Data and licences</p>
+        <h2>Where the ground<br /><em>comes from.</em></h2>
+      </div>
+      <div class="record">
+        <ul>
+          <li><strong>Terrain.</strong> Terrarium elevation tiles, built from NASA SRTM and other public elevation data, served from the AWS Open Data registry (<code>elevation-tiles-prod</code>). Free, no key.</li>
+          <li><strong>Satellite texture.</strong> Sentinel-2 cloudless mosaic by EOX IT Services GmbH (CC BY 4.0), available as an optional terrain texture. Free, no API key.</li>
+          <li><strong>National boundary and districts.</strong> geoBoundaries gbOpen, Bangladesh ADM0 (CC0 1.0) and ADM2 (CC BY 3.0 IGO), simplified for the web without moving any line.</li>
+          <li><strong>Rivers, Sundarbans and place names.</strong> OpenStreetMap data (ODbL) rendered by OpenFreeMap, including the Sundarbans Reserved Forest boundary, plus Natural Earth 1:10m for the broad river overview.</li>
+          <li><strong>Area, population and climate figures.</strong> CIA World Factbook for total, land and water area; World Bank (2025) for population; World Bank Climate Risk Profile (2024), Bangladesh Delta Plan 2100, ADB (2025) and CEGIS for sea-level and river-erosion figures.</li>
+          <li><strong>The vision.</strong> The founding circle's artwork, 2026 (21 named units). No external dataset describes it, and none is implied.</li>
+        </ul>
+      </div>
+      <p class="src-url">
+        Licences: CC0 1.0 (geoBoundaries ADM0) · CC BY 3.0 IGO (geoBoundaries ADM2) ·
+        CC BY 4.0 (EOX Sentinel-2 cloudless) · ODbL 1.0 (OpenStreetMap) · public domain (Natural Earth).
+      </p>
+    </div>
+  </section>
+
+  <nav class="chapter-nav" aria-label="Section navigation">
+    <div class="wrap chapter-nav-grid">
+      <a class="chapter-nav-prev" href="our-vision.html"><span>Previous</span> <strong>← Our Vision</strong></a>
+      <a class="chapter-nav-next" href="future.html"><span>Next</span> <strong>The Future of Bengal →</strong></a>
+    </div>
+  </nav>
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <a class="footer-brand" href="index.html" aria-label="United Bengal — home">
+        <img class="footer-flag" src="assets/flag-united-bengal.webp" alt="Flag of United Bengal" width="47" height="28" loading="lazy" />
+        <span class="footer-brand-type">
+          <strong>United Bengal</strong>
+          <em lang="bn">সংযুক্ত বাংলা</em>
+        </span>
+      </a>
+      <p class="footer-tagline">One delta. One language. One future.<br />Founded 2026 · Dhaka · Kolkata · everywhere.</p>
+      <div class="social-links">
+        <a href="https://x.com/TheUnitedBengal" target="_blank" rel="noopener noreferrer" aria-label="United Bengal on X"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3l7.3-8.3L3 2h6.4l4.4 5.8L18.9 2zm-1.1 18h1.7L8.1 3.8H6.3L17.8 20z" fill="currentColor"/></svg><span class="sr-only">United Bengal on X</span></a>
+        <a href="https://www.instagram.com/unitedbengal/" target="_blank" rel="noopener noreferrer" aria-label="United Bengal on Instagram"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor"/></svg><span class="sr-only">United Bengal on Instagram</span></a>
+      </div>
+    </div>
+
+    <div class="wrap footer-grid footer-grid-6">
+      <nav class="footer-col" aria-label="Explore">
+        <h3>Explore</h3>
+        <a href="index.html">Home</a>
+        <a href="our-history.html">Our History</a>
+        <a href="our-vision.html">Our Vision</a>
+        <a href="map.html">The land in 3D</a>
+        <a href="the-movement.html">The Movement</a>
+        <a href="research.html">Research &amp; Sources</a>
+        <a href="get-involved.html">Get Involved</a>
+      </nav>
+      <nav class="footer-col" aria-label="Our history">
+        <h3>Our History</h3>
+        <a href="history.html">Bengal before 1947</a>
+        <a href="1947.html">The partition of 1947</a>
+        <a href="1971.html">The war of 1971</a>
+        <a href="borders.html">Life across the border</a>
+        <a href="india.html">Bengal and India</a>
+        <a href="bangladesh.html">From Bengal to Bangladesh</a>
+      </nav>
+      <nav class="footer-col" aria-label="Our vision">
+        <h3>Our Vision</h3>
+        <a href="map.html">The interactive map</a>
+        <a href="our-vision.html#geography">The geographical vision</a>
+        <a href="future.html">The Future of Bengal</a>
+        <a href="future.html#the-water">Climate and survival</a>
+        <a href="future.html#the-programme">The six proposals</a>
+      </nav>
+      <nav class="footer-col" aria-label="The movement">
+        <h3>The Movement</h3>
+        <a href="the-movement.html#principles">Core principles</a>
+        <a href="the-movement.html#structure">Organisation</a>
+        <a href="the-movement.html#governance">Governance proposals</a>
+        <a href="get-involved.html#sign">The declaration</a>
+        <a href="notices.html">Official notices</a>
+      </nav>
+      <nav class="footer-col" aria-label="Research">
+        <h3>Research</h3>
+        <a href="research.html">Research overview</a>
+        <a href="sources.html">All citations</a>
+        <a href="sources.html#src-photos">Image credits</a>
+        <a href="sources.html#src-climate">Climate research</a>
+        <a href="sources.html#standards">Editorial standard</a>
+      </nav>
+      <div class="footer-col" aria-label="Contact">
+        <h3>Contact</h3>
+        <a href="mailto:bvfash@gmail.com?subject=Press%20enquiry">Press</a>
+        <a href="mailto:bvfash@gmail.com?subject=Sign%20the%20declaration">Declarations</a>
+        <a href="mailto:bvfash@gmail.com?subject=Start%20a%20chapter">Chapters</a>
+        <a href="mailto:bvfash@gmail.com?subject=Correction">Corrections</a>
+        <a href="get-involved.html#contact">All contact</a>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>© <span id="year">2026</span> United Bengal. A civic movement for a united, secular Bengal.</p>
+      <p class="footer-legal">
+        This is an independent advocacy project. It makes no claim that any border has changed,
+        and it does not speak for any government. Maps are illustrative. Archival photographs are
+        from Wikimedia Commons, credited in <a href="sources.html#src-photos">the image credits</a>.
+      </p>
+    </div>
+  </footer>
+
+<script src="assets/notices.js?v=3" defer></script>
+<script src="assets/nav-menu.js?v=3" defer></script>
+<script src="assets/main.js?v=3"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<script src="assets/map.js" defer></script>
+</body>
+</html>
