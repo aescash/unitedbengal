@@ -20,6 +20,14 @@
   var dot = document.getElementById("noticesDot");
   var TIMEOUT_MS = 9000;
 
+  /* Resolve notices.json from the script's own address, so the request
+     works on every route: /, /1947, /notices and a local file preview. */
+  function noticesUrl() {
+    var self = document.currentScript;
+    if (self && self.src) return self.src.replace(/assets\/notices\.js.*$/, "notices.json");
+    return "notices.json";
+  }
+
   /* ── unread dot ─────────────────────────────────────── */
   function markSeen() {
     if (dot) dot.setAttribute("data-unread", "false");
@@ -131,6 +139,7 @@
 
   /* ── load ───────────────────────────────────────────── */
   var loading = false;
+  var attempts = 0;
 
   function load() {
     if (loading) return;
@@ -148,7 +157,14 @@
       showState("The notices service did not answer in time.", { error: true, retry: true });
     }, TIMEOUT_MS);
 
-    fetch("notices.json", { cache: "no-store", signal: controller ? controller.signal : undefined })
+    var source = noticesUrl();
+
+    /* A retry must not read a cached failure, so every attempt after the first
+       carries a fresh query string. */
+    if (attempts > 0) source += (source.indexOf("?") === -1 ? "?" : "&") + "v=" + Date.now();
+    attempts += 1;
+
+    fetch(source, { cache: "no-store", signal: controller ? controller.signal : undefined })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
@@ -165,7 +181,7 @@
         });
 
         if (!notices.length) {
-          showState("No notices have been published yet.", {});
+          showState("There are currently no published notices.", {});
           return;
         }
 
@@ -183,7 +199,7 @@
         window.clearTimeout(timer);
         loading = false;
         if (error && error.name === "AbortError") return;
-        showState("The notices could not be loaded.", { error: true, retry: true });
+        showState("Notices could not be loaded. Please try again.", { error: true, retry: true });
       });
   }
 

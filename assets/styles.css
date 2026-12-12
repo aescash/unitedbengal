@@ -1522,6 +1522,16 @@ h1 .h1-name { font-weight: 800; letter-spacing: -.02em; }
 }
 .section-dark .status-note { color: rgba(244, 237, 224, .66); }
 
+/* status record: established, planned, proposed */
+.status-record { margin-top: 2rem; }
+.status-record h3 { font-size: 1rem; margin-bottom: .6rem; }
+.section-dark .status-record { background: rgba(244, 237, 224, .04); border-color: rgba(244, 237, 224, .14); padding: 1.4rem 1.6rem; }
+.section-dark .status-record h3, .section-dark .status-record strong { color: var(--cream); }
+.section-dark .status-record li { color: rgba(244, 237, 224, .78); }
+
+/* secondary heading inside a split block, one size for every page */
+.split-h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+
 .contact-grid-single { grid-template-columns: 1fr; }
 .contact-grid-single a { border-right: 0; padding-right: 0; max-width: 68ch; }
 
