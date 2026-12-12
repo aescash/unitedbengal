@@ -27,11 +27,27 @@
     });
   }
 
+  /* keep a panel inside the window: menus near the right edge flip to
+     their group's right side instead of running off the screen */
+  function place(panel) {
+    if (!panel) return;
+    panel.style.left = "";
+    panel.style.right = "";
+    var rect = panel.getBoundingClientRect();
+    if (rect.right > window.innerWidth - 12) {
+      panel.style.left = "auto";
+      panel.style.right = "-1.1rem";
+    }
+  }
+
   function open(trigger) {
     closeAll(trigger);
     var panel = panelOf(trigger);
     trigger.setAttribute("aria-expanded", "true");
-    if (panel) panel.hidden = false;
+    if (panel) {
+      panel.hidden = false;
+      place(panel);
+    }
   }
 
   triggers.forEach(function (trigger) {

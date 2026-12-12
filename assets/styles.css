@@ -611,16 +611,27 @@ img[src$="shadhin-bangla-betar-1971.webp"] { object-position: 50% 10%; }
   .tl-year { padding-top: 0; }
 }
 
-@media (max-width: 760px) {
+/* the menu becomes a full-height accordion at 1000px and below: the header
+   keeps only the brand and the Menu button, and the panel scrolls if the
+   open items run past the screen. Same 1000px line as nav-menu.js, so the
+   dropdowns and the accordion never both apply. */
+@media (max-width: 1000px) {
   .nav {
     position: fixed; inset: 0 0 auto; top: 0; padding: 5.5rem 1.5rem 2rem;
-    flex-direction: column; gap: 0;
+    flex-direction: column; flex-wrap: nowrap; gap: 0; overflow-x: hidden;
+    max-height: 100svh; overflow-y: auto; overscroll-behavior: contain;
     background: var(--paper); border-bottom: 1px solid var(--line);
     transform: translateY(-100%); transition: transform .45s var(--ease); z-index: -1;
     box-shadow: 0 30px 60px -40px rgba(7, 18, 14, .6);
   }
   .nav.is-open { transform: translateY(0) !important; }
   .nav a { padding: .9rem 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+
+  /* the panel scrolls: keep the bar slim, not the desktop default */
+  .nav { scrollbar-width: thin; scrollbar-color: rgba(7, 18, 14, .22) transparent; }
+  .nav::-webkit-scrollbar { width: 6px; }
+  .nav::-webkit-scrollbar-thumb { background: rgba(7, 18, 14, .22); border-radius: 999px; }
+  .nav::-webkit-scrollbar-track { background: transparent; }
   .nav-toggle { display: block; }
   .site-header { padding: .85rem 0; }
   .site-header.is-scrolled { padding: .6rem 0; }
@@ -1170,12 +1181,11 @@ h1 .h1-name { font-weight: 800; letter-spacing: -.02em; }
    below is still on the page, and the nav keeps its Join link */
 .header-cta { display: none; }
 
-/* long section names: the header links open as a panel at mid widths only;
-   on phones the nav stays a visible, wrapping list */
-@media (min-width: 761px) and (max-width: 1300px) {
+/* long section names: between the accordion and the full bar the links wrap
+   onto a second row and still open their panel */
+@media (min-width: 1001px) and (max-width: 1300px) {
   .nav { flex-wrap: wrap; justify-content: flex-end; gap: .45rem .9rem; }
   .nav a { font-size: .78rem; letter-spacing: 0; }
-  .nav-toggle { display: none; }
   .site-header { padding: .85rem 0; }
   .site-header.is-scrolled { padding: .6rem 0; }
 }
@@ -1387,7 +1397,7 @@ h1 .h1-name { font-weight: 800; letter-spacing: -.02em; }
 
 .nav-panel {
   position: absolute; top: calc(100% + 16px); left: -1.1rem; z-index: 70;
-  width: min(360px, 78vw); padding: .55rem;
+  width: min(360px, 78vw); max-width: calc(100vw - 2.4rem); padding: .55rem;
   background: #fdfaf2; border: 1px solid var(--line); border-radius: 3px;
   box-shadow: 0 40px 70px -40px rgba(7, 18, 14, .55), 0 2px 6px rgba(7, 18, 14, .06);
 }
@@ -1402,13 +1412,19 @@ h1 .h1-name { font-weight: 800; letter-spacing: -.02em; }
 /* the notices button sits last, after the menus */
 .nav .notices-btn { margin-left: .2rem; }
 
+/* accordion rows: each menu is a full-width button with its panel below it.
+   These come last so the narrow-width rules above cannot re-flow the open
+   menu: no row gaps, one type size for every row. */
 @media (max-width: 1000px) {
+  .nav { gap: 0; }
+  .nav a { font-size: 1rem; }
   .nav-group { width: 100%; }
   .nav-trigger { width: 100%; justify-content: space-between; padding: .9rem 0; font-size: 1rem; border-bottom: 1px solid var(--line); }
   .nav-primary { font-size: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); display: flex; }
-  .nav-panel { position: static; width: auto; padding: .2rem 0 .9rem 1rem; background: transparent; border: 0; box-shadow: none; }
-  .nav-panel a { padding: .5rem 0; border-bottom: 1px solid rgba(7, 18, 14, .07); }
-  .nav-panel a span { font-size: .52rem; }
+  .nav-panel { position: static; left: auto; right: auto; width: auto; max-width: none; padding: .2rem 0 .9rem 1rem; background: transparent; border: 0; box-shadow: none; }
+  .nav-panel a { padding: .55rem 0; border-bottom: 1px solid rgba(7, 18, 14, .07); font-size: .95rem; }
+  .nav-panel a strong { font-size: .95rem; }
+  .nav-panel a span { font-size: .56rem; margin-top: .3rem; }
   .nav-panel-all { border-bottom: 1px solid var(--line) !important; }
 }
 

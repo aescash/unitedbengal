@@ -31,15 +31,6 @@
   .notice-download { flex-direction: row; align-items: center; gap: .8rem; margin-top: .5rem; }
 }
 
-@media (max-width: 760px) {
-  .header-inner { flex-wrap: wrap; row-gap: .45rem; }
-  .nav {
-    width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: .9rem;
-    padding-bottom: .25rem;
-  }
-  .nav a { flex: 0 0 auto; white-space: nowrap; }
-
-  /* the nav scrolls sideways here: hide the thick scrollbar it leaves behind */
-  .nav { scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
-}
+/* header behaviour on small screens lives in styles.css: the menu there is a
+   fixed accordion opened by the Menu button. Keep nothing here that re-flows
+   .nav, or it will override the accordion. */
